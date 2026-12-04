@@ -179,16 +179,25 @@
       color: #fda4af;
       font-size: 12.5px;
       text-align: center;
+      line-height: 1.45;
     }
-    .offline-warning {
+    .api-config-box {
       margin-top: 16px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fcd34d;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #334155;
       font-size: 11.5px;
-      line-height: 1.5;
+    }
+    .api-status-bar {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-secondary);
     }
 
     /* Main Layout */
@@ -375,8 +384,24 @@
 
       <div id="loginErrorMsg" class="login-error hidden"></div>
 
-      <div id="offlineNotice" class="offline-warning hidden">
-        ⚠️ <b>සටහන:</b> මෙම ගොනුව දැනට පරිගණකයේ Offline (Local File) ලෙස විවෘත කර ඇත. Google Sheets දත්ත සමඟ සම්බන්ධ වී Login වීමට නම් මෙය <b>Google Apps Script Web App</b> URL එක හරහා විවෘත කරන්න.
+      <!-- API CONNECTION BAR & SETUP PANEL -->
+      <div class="api-status-bar">
+        <span id="apiStatusBadge">🔴 Server URL සම්බන්ධ කර නැත</span>
+        <button type="button" onclick="toggleApiConfig()" style="background:none; border:none; color:#60a5fa; cursor:pointer; font-size:11.5px; font-weight:600; font-family:inherit;">
+          ⚙️ Server URL
+        </button>
+      </div>
+
+      <div id="apiConfigPanel" class="api-config-box hidden">
+        <label style="color:#cbd5e1; margin-bottom:6px;">Google Apps Script Web App URL (/exec):</label>
+        <input type="text" id="gasUrlInput" class="login-input" style="font-size:12px; padding:9px 11px;" placeholder="https://script.google.com/macros/s/...../exec" />
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="saveGasUrlFromInput()">💾 URL Save කරන්න</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleApiConfig()">වසන්න</button>
+        </div>
+        <p style="color:#94a3b8; margin-top:8px; font-size:11px; line-height:1.45;">
+          සියලුම සාමාජිකයින්ට ස්වයංක්‍රීයව වැඩ කිරීමට <code>index.html</code> ගොනුවේ <code>DEFAULT_GAS_URL</code> තුළටත් මෙම URL එක Paste කරන්න.
+        </p>
       </div>
     </div>
   </div>
@@ -933,16 +958,114 @@
   </div>
 
   <script>
+    // =========================================================================
+    // ඔබේ Google Apps Script Web App URL එක පහත උපුටා දැක්වීම් ("") අතරට Paste කරන්න:
+    // උදා: const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    // =========================================================================
+    const DEFAULT_GAS_URL = "";
+
     let APP_DATA = null;
     let MP_DATA = null;
 
-    // Check if running outside Google Apps Script environment (e.g. local file://)
-    window.addEventListener('DOMContentLoaded', () => {
-      if (typeof google === 'undefined' || !google.script) {
-        const notice = document.getElementById('offlineNotice');
-        if (notice) notice.classList.remove('hidden');
+    function getGasUrl() {
+      if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.trim().startsWith('http')) {
+        return DEFAULT_GAS_URL.trim();
       }
+      try {
+        const saved = localStorage.getItem('wsms_gas_url');
+        if (saved && saved.trim().startsWith('http')) return saved.trim();
+      } catch (e) {}
+      return '';
+    }
+
+    function updateApiStatusUI() {
+      const url = getGasUrl();
+      const badge = document.getElementById('apiStatusBadge');
+      const input = document.getElementById('gasUrlInput');
+      if (input && url) input.value = url;
+
+      if (typeof google !== 'undefined' && google.script) {
+        badge.innerHTML = '🟢 Apps Script Direct Connected';
+        badge.style.color = '#34d399';
+      } else if (url) {
+        badge.innerHTML = '🟢 Google Sheet API සම්බන්ධයි';
+        badge.style.color = '#34d399';
+      } else {
+        badge.innerHTML = '🔴 Server URL සම්බන්ධ කර නැත';
+        badge.style.color = '#fbbf24';
+        document.getElementById('apiConfigPanel').classList.remove('hidden');
+      }
+    }
+
+    function toggleApiConfig() {
+      document.getElementById('apiConfigPanel').classList.toggle('hidden');
+    }
+
+    function saveGasUrlFromInput() {
+      const val = document.getElementById('gasUrlInput').value.trim();
+      if (!val.startsWith('https://script.google.com/')) {
+        return showLoginError('කරුණාකර නිවැරදි Google Apps Script Web App URL එකක් (https://script.google.com/macros/s/.../exec) ඇතුළත් කරන්න.');
+      }
+      try {
+        localStorage.setItem('wsms_gas_url', val);
+      } catch (e) {}
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      updateApiStatusUI();
+      toggleApiConfig();
+      toast('Google Apps Script URL සාර්ථකව Save විය!');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateApiStatusUI();
     });
+
+    /**
+     * Universal RPC Bridge: Works on GitHub Pages (fetch POST) AND inside Google Apps Script
+     */
+    async function callServer(action, ...args) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
+            [action](...args);
+        });
+      }
+
+      const gasUrl = getGasUrl();
+      if (!gasUrl) {
+        document.getElementById('apiConfigPanel').classList.remove('hidden');
+        throw new Error('කරුණාකර පළමුව පහළ ඇති "⚙️ Server URL" හරහා ඔබේ Google Apps Script Web App URL එක ඇතුළත් කර Save කරන්න.');
+      }
+
+      // Use text/plain to avoid CORS preflight (OPTIONS) on Google Apps Script Web Apps
+      const response = await fetch(gasUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({ action: action, args: args }),
+        redirect: 'follow'
+      });
+
+      if (!response.ok) {
+        throw new Error('Server HTTP Error: ' + response.status);
+      }
+
+      const text = await response.text();
+      let parsed;
+      try {
+        parsed = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Google Apps Script වෙතින් JSON ප්‍රතිචාරයක් නොලැබුණි. Code.gs හි doPost() යාවත්කාලීන කර "Anyone" ලෙස Deploy කර ඇත්දැයි පරීක්ෂා කරන්න.');
+      }
+
+      if (!parsed.ok) {
+        throw new Error(parsed.error || 'Unknown Server Error');
+      }
+
+      return parsed.data;
+    }
 
     const CLAIM_OPTIONS = {
       'Ceremony': [
@@ -1119,53 +1242,45 @@
       }
     }
 
-    function checkGoogleScriptAvailable() {
-      if (typeof google === 'undefined' || !google.script) {
-        showLoginError('Google Apps Script සම්බන්ධතාවය නොමැත. කරුණාකර මෙම පද්ධතිය Google Apps Script Web App ලින්ක් එක හරහා විවෘත කරන්න.');
-        return false;
-      }
-      return true;
-    }
-
-    function loginMember() {
+    async function loginMember() {
       const mid = document.getElementById('memberIdInput').value.trim();
       const pin = document.getElementById('memberPinInput').value.trim();
       document.getElementById('loginErrorMsg').classList.add('hidden');
       if (!mid || !pin) return showLoginError('සාමාජික අංකය සහ PIN අංකය ඇතුළත් කරන්න.');
-      if (!checkGoogleScriptAvailable()) return;
 
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('memberPortalLogin', mid, pin);
         showLoader(false);
         MP_DATA = res;
         document.getElementById('loginOverlay').classList.add('hidden');
         document.getElementById('memberShell').classList.remove('hidden');
         renderMemberPortal();
-      }).withFailureHandler(err => {
+      } catch (err) {
         showLoader(false);
         showLoginError(err.message || 'සාමාජික අංකය හෝ PIN අංකය වැරදියි.');
-      }).memberPortalLogin(mid, pin);
+      }
     }
 
-    function loginAdmin() {
+    async function loginAdmin() {
       const pin = document.getElementById('adminPinInput').value.trim();
       document.getElementById('loginErrorMsg').classList.add('hidden');
       if (!pin) return showLoginError('කරුණාකර Treasurer / Admin PIN අංකය ඇතුළත් කරන්න.');
-      if (!checkGoogleScriptAvailable()) return;
 
       showLoader(true);
-      google.script.run.withSuccessHandler(ok => {
+      try {
+        const ok = await callServer('verifyAdminPin', pin);
         if (!ok) {
           showLoader(false);
           return showLoginError('ඇතුළත් කළ Treasurer PIN අංකය වැරදියි!');
         }
         document.getElementById('loginOverlay').classList.add('hidden');
         document.getElementById('adminShell').classList.remove('hidden');
-        loadAdminData();
-      }).withFailureHandler(err => {
+        await loadAdminData();
+      } catch (err) {
         showLoader(false);
         showLoginError(err.message);
-      }).verifyAdminPin(pin);
+      }
     }
 
     function logout() {
@@ -1179,9 +1294,10 @@
       });
     }
 
-    function loadAdminData() {
+    async function loadAdminData() {
       showLoader(true);
-      google.script.run.withSuccessHandler(data => {
+      try {
+        const data = await callServer('getInitialData');
         showLoader(false);
         APP_DATA = data;
         populateDropdowns();
@@ -1192,7 +1308,10 @@
         renderMembersTable();
         renderLedgerTable();
         renderStatementTable();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).getInitialData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     function populateDropdowns() {
@@ -1308,13 +1427,14 @@
       }
     }
 
-    function sendReceiptToServer(payload, phoneVal) {
+    async function sendReceiptToServer(payload, phoneVal) {
       const shouldSendWa = document.getElementById('rcpSendWa').checked;
       const memberObj = APP_DATA.members.find(x => x.Member_ID === payload.Member_ID);
       const memberName = memberObj ? (memberObj.Sinhala_Name || memberObj.Name) : payload.Member_ID;
 
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('saveReceipt', payload);
         showLoader(false);
         toast('Receipt Saved & Verified: ' + res.receiptId);
 
@@ -1335,14 +1455,18 @@
 
         document.getElementById('rcpPaid').value = '';
         document.getElementById('rcpSlipFile').value = '';
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).saveReceipt(payload);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
-    function verifySlipAction(receiptId, action) {
+    async function verifySlipAction(receiptId, action) {
       const r = APP_DATA.receipts.find(x => x.Receipt_ID === receiptId);
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('verifyPendingReceipt', receiptId, action);
         showLoader(false);
         toast(`Receipt ${receiptId} marked as ${res.status}`);
         if (action === 'Approve' && r) {
@@ -1356,8 +1480,11 @@
             });
           }
         }
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).verifyPendingReceipt(receiptId, action);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     function renderReceiptsTable() {
@@ -1416,7 +1543,7 @@
       document.getElementById('lnMonthly').value = m.toFixed(2);
     }
 
-    function submitLoan() {
+    async function submitLoan() {
       const payload = {
         Member_ID: document.getElementById('lnMember').value,
         Loan_Date: document.getElementById('lnDate').value,
@@ -1429,7 +1556,8 @@
       const memberName = memberObj ? (memberObj.Sinhala_Name || memberObj.Name) : payload.Member_ID;
 
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('issueLoan', payload);
         showLoader(false);
         toast(`Loan Approved (${res.loanId}) • Monthly: ${fmt(res.monthlyInstallment)}`);
         if (confirm('ණය මුදල් නිකුත් කිරීමේ WhatsApp පණිවිඩය සාමාජිකයාට යවන්නද?')) {
@@ -1441,19 +1569,26 @@
             amount: payload.Principal
           });
         }
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).issueLoan(payload);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
-    function settleLoanPrompt(loanId, remaining, monthly) {
+    async function settleLoanPrompt(loanId, remaining, monthly) {
       const amt = prompt(`Enter payment amount for ${loanId}\n(Monthly: ${monthly} | Full Settlement: ${remaining})`, monthly);
       if (!amt) return;
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('recordLoanSettlement', { Loan_ID: loanId, Amount: amt });
         showLoader(false);
         toast(`Loan Updated • Remaining: ${fmt(res.remaining)} (${res.status})`);
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).recordLoanSettlement({ Loan_ID: loanId, Amount: amt });
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     function renderLoansTable() {
@@ -1504,7 +1639,7 @@
       else if (cat === 'Member Death') document.getElementById('clmAmount').value = 20000 + (m ? m.Accumulated_Capital : 0);
     }
 
-    function submitClaim() {
+    async function submitClaim() {
       const payload = {
         Member_ID: document.getElementById('clmMember').value,
         Category: document.getElementById('clmCategory').value,
@@ -1517,7 +1652,8 @@
       const memberName = memberObj ? (memberObj.Sinhala_Name || memberObj.Name) : payload.Member_ID;
 
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('saveClaim', payload);
         showLoader(false);
         toast('Welfare Claim Approved & Paid: ' + res.claimId);
         if (confirm('සුබසාධක දීමනා ගෙවීමේ WhatsApp පණිවිඩය සාමාජිකයාට යවන්නද?')) {
@@ -1529,8 +1665,11 @@
             amount: payload.Amount
           });
         }
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).saveClaim(payload);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     function renderClaimsTable() {
@@ -1607,7 +1746,7 @@
       openModal(html);
     }
 
-    function saveMemberFromModal() {
+    async function saveMemberFromModal() {
       const mid = document.getElementById('emId').value.trim();
       const phoneVal = document.getElementById('emPhone').value.trim();
       if (mid && phoneVal) saveMemberPhoneLocal(mid, phoneVal);
@@ -1625,15 +1764,19 @@
       };
       closeModal();
       showLoader(true);
-      google.script.run.withSuccessHandler(() => {
+      try {
+        await callServer('saveMember', payload);
         showLoader(false);
         toast('Member Record Saved');
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).saveMember(payload);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     // --- LEDGER & STATEMENT ---
-    function submitLedgerEntry() {
+    async function submitLedgerEntry() {
       const payload = {
         Account: document.getElementById('ledAccount').value,
         Type: document.getElementById('ledType').value,
@@ -1644,13 +1787,17 @@
         Description: document.getElementById('ledDesc').value
       };
       showLoader(true);
-      google.script.run.withSuccessHandler(res => {
+      try {
+        const res = await callServer('saveLedgerEntry', payload);
         showLoader(false);
         toast('Ledger Entry Posted: ' + res.txnId);
         document.getElementById('ledAmount').value = '';
         document.getElementById('ledDesc').value = '';
-        loadAdminData();
-      }).withFailureHandler(err => { showLoader(false); toast(err.message); }).saveLedgerEntry(payload);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     function renderLedgerTable() {
@@ -1818,13 +1965,17 @@
         Status: 'Pending'
       };
       if (!payload.Reference_No) return toast('Please enter Bank Reference Number');
-      const send = () => {
+      const send = async () => {
         showLoader(true);
-        google.script.run.withSuccessHandler(res => {
+        try {
+          const res = await callServer('saveReceipt', payload);
           showLoader(false);
           toast('Slip Submitted! Awaiting Treasurer Verification (' + res.receiptId + ')');
-          loginMember();
-        }).withFailureHandler(err => { showLoader(false); toast(err.message); }).saveReceipt(payload);
+          await loginMember();
+        } catch (err) {
+          showLoader(false);
+          toast(err.message);
+        }
       };
       if (fileInput.files && fileInput.files[0]) {
         const reader = new FileReader();
