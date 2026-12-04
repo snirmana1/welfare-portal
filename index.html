@@ -2,975 +2,936 @@
 <html lang="si">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ගුරු සුබ සාධක සංගමය — ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනය (WSMS)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>WSMS | ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනයේ ගුරු සුබසාධක සංගමය</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-main: #020617;
-      --bg-sidebar: #0b1120;
-      --bg-card: #0f172a;
-      --bg-input: #1e293b;
-      --border: #1e293b;
-      --border-light: #334155;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --emerald: #10b981;
-      --emerald-dark: #059669;
-      --indigo: #6366f1;
-      --indigo-dark: #4f46e5;
-      --blue: #3b82f6;
-      --amber: #f59e0b;
-      --rose: #ef4444;
-      --purple: #8b5cf6;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Sinhala', sans-serif;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      min-height: 100vh;
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    /* Modern Glassmorphic Login Screen */
-    .login-overlay {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.16) 0%, rgba(99, 102, 241, 0.08) 35%, #020617 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 16px;
-      overflow-y: auto;
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
-    .login-box {
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(51, 65, 85, 0.85);
-      border-radius: 22px;
-      width: 100%;
-      max-width: 440px;
-      padding: 32px 28px;
-      box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.78);
-    }
-    .login-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .login-icon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      font-size: 28px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
-    }
-    .login-title {
-      font-size: 20px;
-      font-weight: 800;
+    .nav-btn.active {
+      background: #0f766e;
       color: #ffffff;
-      letter-spacing: -0.01em;
-    }
-    .login-subtitle {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-    .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 22px;
-      background: #020617;
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid #1e293b;
-    }
-    .role-tab {
-      padding: 10px 8px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-secondary);
       font-weight: 600;
-      cursor: pointer;
-      font-size: 13px;
-      font-family: inherit;
-      transition: all 0.2s ease;
     }
-    .role-tab:hover {
-      color: #ffffff;
-    }
-    .role-tab.active-member {
-      background: var(--emerald-dark);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
-    }
-    .role-tab.active-admin {
-      background: var(--indigo-dark);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
-    }
-    .login-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #020617;
-      border: 1px solid #334155;
-      color: #ffffff;
-      font-size: 14px;
-      font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .login-input:focus {
-      outline: none;
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
-    }
-    .login-input.admin-focus:focus {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
-    }
-    .btn-login-member {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--emerald-dark);
-      color: #ffffff;
+    .mobile-nav-btn.active {
+      color: #0f766e;
       font-weight: 700;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-      margin-top: 6px;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
-      transition: background 0.2s, transform 0.1s;
     }
-    .btn-login-member:hover { background: var(--emerald); }
-    .btn-login-admin {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--indigo-dark);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      border: none;
-      cursor: pointer;
-      margin-top: 6px;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
-      transition: background 0.2s, transform 0.1s;
-    }
-    .btn-login-admin:hover { background: var(--indigo); }
-    .login-error {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fda4af;
-      font-size: 12.5px;
-      text-align: center;
-      line-height: 1.45;
-    }
-    .api-config-box {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid #334155;
-      font-size: 11.5px;
-    }
-    .api-status-bar {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid #1e293b;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Main Layout */
-    .app-shell { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: 245px; background: var(--bg-sidebar); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; padding: 20px 14px; position: sticky; top: 0; height: 100vh;
-    }
-    .logo-area { display: flex; align-items: center; gap: 12px; padding: 6px 10px 22px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .logo-icon {
-      width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; color: #022c22; font-size: 15px;
-    }
-    .nav-item {
-      display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 10px;
-      color: var(--text-secondary); font-size: 13.5px; font-weight: 500; cursor: pointer;
-      margin-bottom: 4px; transition: 0.15s; border: 1px solid transparent;
-    }
-    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text-primary); }
-    .nav-item.active { background: rgba(16,185,129,0.14); color: var(--emerald); border-color: rgba(16,185,129,0.3); font-weight: 600; }
-
-    .main-area { flex: 1; padding: 24px 28px; overflow-x: hidden; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .page-title { font-size: 22px; font-weight: 700; }
-    .page-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
-
-    /* KPI Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .kpi-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
-      position: relative; overflow: hidden;
-    }
-    .kpi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, var(--emerald)); }
-    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); font-weight: 600; }
-    .kpi-value { font-size: 24px; font-weight: 800; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
-    .kpi-foot { font-size: 12px; color: var(--text-secondary); }
-
-    /* Cards & Grids */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
-    .grid-form-table { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 1024px) {
-      .grid-2, .grid-form-table { grid-template-columns: 1fr; }
-      .sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
-    }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
-    }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
-    .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-
-    /* Forms */
-    .form-group { margin-bottom: 13px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; font-weight: 500; }
-    input:not(.login-input):not([type="checkbox"]), select, textarea {
-      width: 100%; background: var(--bg-input); border: 1px solid var(--border-light); color: var(--text-primary);
-      padding: 9px 12px; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none;
-    }
-    input:not(.login-input):focus, select:focus { border-color: var(--emerald); }
-    input[readonly] { opacity: 0.85; background: #0b1120; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-      border: 1px solid transparent; transition: 0.15s; font-family: inherit;
-    }
-    .btn-primary { background: var(--emerald); color: #022c22; }
-    .btn-primary:hover { background: var(--emerald-dark); color: #fff; }
-    .btn-whatsapp { background: #16a34a; color: #ffffff; border-color: #22c55e; }
-    .btn-whatsapp:hover { background: #15803d; }
-    .btn-secondary { background: var(--bg-input); color: var(--text-primary); border-color: var(--border-light); }
-    .btn-secondary:hover { background: #334155; }
-    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; max-height: 560px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th {
-      text-align: left; padding: 10px 12px; background: #0b1120; color: var(--text-secondary);
-      font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
-      position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--border-light);
-    }
-    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
-    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-
-    /* Badges */
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .badge-green { background: rgba(16,185,129,0.15); color: #34d399; }
-    .badge-amber { background: rgba(245,158,11,0.15); color: #fbbf24; }
-    .badge-red { background: rgba(239,68,68,0.15); color: #f87171; }
-    .badge-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
-
-    .brand-badge {
-      display: inline-flex; align-items: center; gap: 10px; background: rgba(16,185,129,0.12);
-      border: 1px solid rgba(16,185,129,0.3); color: var(--emerald); padding: 6px 14px;
-      border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 14px;
-    }
-
-    .info-box {
-      background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);
-      border-radius: 10px; padding: 12px; font-size: 12px; margin-bottom: 14px; line-height: 1.5;
-    }
-    .hidden { display: none !important; }
-
-    /* Loader & Toast */
-    .loader-bar {
-      position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--emerald);
-      z-index: 10000; animation: pulse 1s infinite;
-    }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-    .toast {
-      position: fixed; bottom: 22px; right: 22px; background: #1e293b; border: 1px solid var(--emerald);
-      color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 13px; z-index: 10000;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    }
-
-    /* Modal & Print */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex;
-      align-items: center; justify-content: center; z-index: 9000; padding: 16px;
-    }
-    .modal-card {
-      background: #fff; color: #0f172a; border-radius: 12px; max-width: 720px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 28px;
-    }
+    /* A4 PDF Print Styling */
     @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea { position: fixed; inset: 0; background: #fff; color: #000; padding: 20px; }
-      .no-print { display: none !important; }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+      }
+      .no-print, #loginScreen, #appHeader, #desktopSidebar, #mobileBottomNav, #toastBox, #loaderOverlay {
+        display: none !important;
+      }
+      #printAreaWrapper {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+      }
+      th, td {
+        border: 1px solid #475569 !important;
+        padding: 4px 6px !important;
+      }
+      th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
-<body>
-  <div id="loader" class="loader-bar hidden"></div>
-  <div id="toast" class="toast hidden"></div>
+<body class="min-h-screen flex flex-col">
 
-  <!-- MODERN LOGIN SCREEN (MEMBER FIRST, ADMIN SECOND) -->
-  <div id="loginOverlay" class="login-overlay">
-    <div class="login-box">
-      <div class="login-header">
-        <div class="login-icon-badge">🏛️</div>
-        <h1 class="login-title">ගුරු සුබ සාධක සංගමය</h1>
-        <p class="login-subtitle">ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනය • බුලුගහපිටිය, ඇහැලියගොඩ</p>
-      </div>
-
-      <!-- TABS: MEMBER FIRST, ADMIN SECOND -->
-      <div class="role-tabs">
-        <button id="tabMember" class="role-tab active-member" onclick="switchLoginRole('member')">
-          👤 සාමාජික (Member)
-        </button>
-        <button id="tabAdmin" class="role-tab" onclick="switchLoginRole('admin')">
-          🔐 Admin / භාණ්ඩාගාරික
-        </button>
-      </div>
-
-      <!-- 1. MEMBER LOGIN FORM (DEFAULT VISIBLE) -->
-      <div id="memberLoginForm">
-        <div class="form-group">
-          <label>සාමාජික අංකය (Member ID / EMP No)</label>
-          <input type="text" id="memberIdInput" class="login-input" placeholder="උදා: 246060" />
-        </div>
-        <div class="form-group">
-          <label>PIN අංකය (අංකයේ අවසන් ඉලක්කම් 4)</label>
-          <input type="password" id="memberPinInput" class="login-input" placeholder="••••" onkeydown="if(event.key==='Enter') loginMember()" />
-        </div>
-        <button class="btn-login-member" onclick="loginMember()">
-          සාමාජික ගිණුමට පිවිසෙන්න →
-        </button>
-      </div>
-
-      <!-- 2. ADMIN LOGIN FORM (SECOND TAB) -->
-      <div id="adminLoginForm" class="hidden">
-        <div class="form-group">
-          <label>භාණ්ඩාගාරික / Admin PIN (මුරපදය)</label>
-          <input type="password" id="adminPinInput" class="login-input admin-focus" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginAdmin()" />
-        </div>
-        <button class="btn-login-admin" onclick="loginAdmin()">
-          Admin පාලක පුවරුවට පිවිසෙන්න →
-        </button>
-      </div>
-
-      <div id="loginErrorMsg" class="login-error hidden"></div>
-
-      <!-- API CONNECTION BAR & SETUP PANEL -->
-      <div class="api-status-bar">
-        <span id="apiStatusBadge">🔴 Server URL සම්බන්ධ කර නැත</span>
-        <button type="button" onclick="toggleApiConfig()" style="background:none; border:none; color:#60a5fa; cursor:pointer; font-size:11.5px; font-weight:600; font-family:inherit;">
-          ⚙️ Server URL
-        </button>
-      </div>
-
-      <div id="apiConfigPanel" class="api-config-box hidden">
-        <label style="color:#cbd5e1; margin-bottom:6px;">Google Apps Script Web App URL (/exec):</label>
-        <input type="text" id="gasUrlInput" class="login-input" style="font-size:12px; padding:9px 11px;" placeholder="https://script.google.com/macros/s/...../exec" />
-        <div style="display:flex; gap:8px; margin-top:8px;">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="saveGasUrlFromInput()">💾 URL Save කරන්න</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleApiConfig()">වසන්න</button>
-        </div>
-        <p style="color:#94a3b8; margin-top:8px; font-size:11px; line-height:1.45;">
-          සියලුම සාමාජිකයින්ට ස්වයංක්‍රීයව වැඩ කිරීමට <code>index.html</code> ගොනුවේ <code>DEFAULT_GAS_URL</code> තුළටත් මෙම URL එක Paste කරන්න.
-        </p>
-      </div>
+  <!-- Global Loader -->
+  <div id="loaderOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center">
+    <div class="bg-white rounded-2xl p-6 shadow-2xl flex flex-col items-center gap-3 max-w-xs mx-4">
+      <div class="w-10 h-10 border-4 border-teal-600 border-t-transparent rounded-full animate-spin"></div>
+      <p id="loaderText" class="text-sm font-semibold text-slate-700 text-center">දත්ත සකසමින් පවතී... (Processing...)</p>
     </div>
   </div>
 
-  <!-- EXECUTIVE ADMIN SHELL -->
-  <div id="adminShell" class="app-shell hidden">
-    <aside class="sidebar">
-      <div class="logo-area">
-        <div class="logo-icon">WS</div>
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center justify-between gap-3">
+    <span id="toastMsg"></span>
+    <button onclick="document.getElementById('toastBox').classList.add('hidden')" class="text-slate-400 hover:text-white">&times;</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LOGIN & PORTAL SELECTION SCREEN                                    -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen flex flex-col justify-center items-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Header Banner -->
+      <div class="bg-gradient-to-r from-teal-800 to-slate-900 p-6 text-white text-center">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/15 flex items-center justify-center text-2xl font-extrabold tracking-tight border border-white/20">
+          WSMS
+        </div>
+        <h1 class="text-base md:text-lg font-bold leading-snug">ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනයේ</h1>
+        <p class="text-xs md:text-sm text-teal-200 font-medium mt-0.5">ගුරුවරුන්ගේ සුබ සාධක සංගමය (WSMS v2.0)</p>
+        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 text-xs">
+          <span id="apiStatusBadge" class="font-medium text-amber-300">පරීක්ෂා කරමින්...</span>
+          <button onclick="toggleApiConfig()" class="underline text-slate-200 hover:text-white ml-1">API URL</button>
+        </div>
+      </div>
+
+      <!-- Optional GAS Web App URL Panel (for GitHub Pages / External Hosting) -->
+      <div id="apiConfigPanel" class="hidden bg-amber-50 border-b border-amber-200 p-4 text-xs">
+        <label class="block font-bold text-amber-900 mb-1">Google Apps Script Web App URL:</label>
+        <div class="flex gap-2">
+          <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg border border-amber-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          <button onclick="saveGasUrlFromInput()" class="px-3 py-2 bg-teal-700 text-white font-semibold rounded-lg hover:bg-teal-800">Save</button>
+        </div>
+        <p class="text-[11px] text-amber-800 mt-1">Google Sheet -&gt; Extensions -&gt; Apps Script -&gt; Deploy -&gt; Web App URL මෙහි ඇතුළත් කරන්න.</p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+        <button id="tabRoleMember" onclick="switchLoginRole('member')" class="py-3.5 text-sm font-bold text-teal-800 border-b-2 border-teal-700 bg-white">
+          සාමාජික පිවිසුම
+        </button>
+        <button id="tabRoleAdmin" onclick="switchLoginRole('admin')" class="py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-800">
+          භාණ්ඩාගාරික (Admin)
+        </button>
+      </div>
+
+      <div class="p-6">
+        <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+        <!-- Member Login Form -->
+        <form id="memberLoginForm" onsubmit="event.preventDefault(); loginMember();" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">සාමාජික අංකය (Member ID)</label>
+            <input id="loginMemberId" type="text" required placeholder="උදා: 246006" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">මුරපදය (PIN)</label>
+            <input id="loginMemberPin" type="password" inputmode="numeric" required placeholder="සාමාජික අංකයේ අවසන් ඉලක්කම් 4" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <p class="text-[11px] text-slate-500 mt-1">පළමු වරට පිවිසීමේදී ඔබගේ සාමාජික අංකයේ අවසන් ඉලක්කම් 4 භාවිතා කරන්න (උදා: 246006 -&gt; 6006).</p>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-lg shadow-teal-700/25 transition">
+            සාමාජික ගිණුමට පිවිසෙන්න &rarr;
+          </button>
+        </form>
+
+        <!-- Admin / Treasurer Login Form -->
+        <form id="adminLoginForm" onsubmit="event.preventDefault(); loginAdmin();" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">භාණ්ඩාගාරික / පරිපාලක මුරපදය (Admin PIN)</label>
+            <input id="loginAdminPin" type="password" inputmode="numeric" required placeholder="Admin PIN ඇතුළත් කරන්න" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-slate-800" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-lg transition">
+            පරිපාලක පුවරුවට පිවිසෙන්න &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+    <p class="text-slate-400 text-xs mt-5 text-center">Sri Sumana Piriven Vidyayathanaya Teachers' Welfare Society • 9-Tab Cloud System</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MEMBER SELF-SERVICE PORTAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="memberPortalView" class="hidden min-h-screen flex flex-col bg-slate-100">
+    <header class="bg-slate-900 text-white px-4 py-3.5 sticky top-0 z-30 shadow-md">
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
         <div>
-          <div style="font-weight: 800; font-size: 14px;">WSMS ERP</div>
-          <div style="font-size: 11px; color: var(--text-secondary);">Sri Sumana Pirivena</div>
+          <span class="text-[11px] uppercase tracking-wider text-teal-400 font-bold">Member Self-Service Portal</span>
+          <h2 id="mpHeaderName" class="text-sm md:text-base font-bold leading-tight">සාමාජික ගිණුම</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openChangePinModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">PIN වෙනස් කරන්න</button>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-semibold">ඉවත්වන්න</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 space-y-5 pb-12">
+      <!-- Member KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass-card p-4 border-l-4 border-l-teal-600">
+          <p class="text-xs text-slate-500 font-medium">සමුච්චිත ප්‍රාග්ධනය (Capital)</p>
+          <p id="mpCapital" class="text-lg md:text-xl font-extrabold text-slate-900 mt-1">Rs. 0.00</p>
+          <p id="mpServiceYears" class="text-[11px] text-teal-700 font-semibold mt-1">සේවා කාලය: 0 වසර</p>
+        </div>
+        <div class="glass-card p-4 border-l-4 border-l-indigo-600">
+          <p class="text-xs text-slate-500 font-medium">වත්මන් ශේෂය (Balance)</p>
+          <p id="mpBalance" class="text-lg md:text-xl font-extrabold text-slate-900 mt-1">Rs. 0.00</p>
+          <p id="mpBalanceStatus" class="text-[11px] text-slate-500 mt-1">සාමාන්‍ය තත්ත්වය</p>
+        </div>
+        <div class="glass-card p-4 border-l-4 border-l-amber-500">
+          <p class="text-xs text-slate-500 font-medium">ඉතිරි ණය ශේෂය (Loan)</p>
+          <p id="mpLoanRem" class="text-lg md:text-xl font-extrabold text-slate-900 mt-1">Rs. 0.00</p>
+          <p id="mpLoanInst" class="text-[11px] text-amber-700 font-semibold mt-1">මාසික වාරිකය: Rs. 0.00</p>
+        </div>
+        <div class="glass-card p-4 border-l-4 border-l-emerald-600">
+          <p class="text-xs text-slate-500 font-medium">විශ්‍රාම පාරිතෝෂික ඇස්තමේන්තුව</p>
+          <p id="mpGratuity" class="text-lg md:text-xl font-extrabold text-emerald-700 mt-1">Rs. 0.00</p>
+          <p class="text-[11px] text-slate-500 mt-1">ව්‍යවස්ථාව 9.6 අනුව</p>
         </div>
       </div>
 
-      <div class="nav-item active" data-view="dashboard" onclick="navTo('dashboard')">📊 Dashboard (ප්‍රධාන පුවරුව)</div>
-      <div class="nav-item" data-view="receipts" onclick="navTo('receipts')">🧾 Member Receipts (රිසිට්පත්)</div>
-      <div class="nav-item" data-view="loans" onclick="navTo('loans')">💰 Loans (සුබසාධක ණය)</div>
-      <div class="nav-item" data-view="claims" onclick="navTo('claims')">🏥 Welfare Claims (දීමනා)</div>
-      <div class="nav-item" data-view="members" onclick="navTo('members')">👥 Members (සාමාජිකයින්)</div>
-      <div class="nav-item" data-view="cashbank" onclick="navTo('cashbank')">🏦 Cash & Bank (මුදල් හා බැංකු)</div>
-      <div class="nav-item" data-view="statement" onclick="navTo('statement')">📑 Bank Statement (ගිණුම් වාර්තා)</div>
-
-      <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);">
-        <button class="btn btn-secondary" style="width:100%; margin-bottom:8px;" onclick="openBatchPaySlips()">🖨️ Monthly Due Slips</button>
-        <button class="btn btn-danger" style="width:100%;" onclick="logout()">🚪 Logout</button>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <div class="topbar">
-        <div>
-          <div id="viewTitle" class="page-title">Executive Treasury & Welfare Overview</div>
-          <div id="viewSub" class="page-sub">Sri Sumana Piriven Vidyayathanaya Teachers' Welfare Society (Est. 1988.07.22)</div>
+      <!-- Active Loan Progress (if any) -->
+      <div id="mpLoanCard" class="hidden glass-card p-4 bg-amber-50/60 border-amber-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-900 text-[11px] font-bold">ක්‍රියාකාරී සුබසාධක ණය (ONGOING LOAN)</span>
+            <h3 id="mpLoanTitle" class="text-sm font-bold text-slate-900 mt-1">Loan ID</h3>
+          </div>
+          <span id="mpLoanProgressLabel" class="text-xs font-bold text-amber-800">0 / 12 වාරික</span>
         </div>
-        <div style="display:flex; gap:10px; align-items:center;">
-          <button class="btn btn-secondary" onclick="loadAdminData()">🔄 Refresh Data</button>
+        <div class="w-full bg-amber-200/70 rounded-full h-2.5 overflow-hidden">
+          <div id="mpLoanProgressBar" class="bg-amber-600 h-2.5 rounded-full" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- 1. DASHBOARD VIEW -->
-      <section id="view-dashboard">
-        <div class="kpi-grid">
-          <div class="kpi-card" style="--accent: #10b981;">
-            <div class="kpi-label">Cash in Hand (අතැති මුදල්)</div>
-            <div id="kpiCash" class="kpi-value" style="color:#34d399;">Rs. 0.00</div>
-            <div class="kpi-foot">Physical Treasurer Cash Box</div>
+      <!-- Online Payment Slip Upload Section -->
+      <div class="glass-card p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">මාසික ගෙවීම් / Bank Slip Upload කරන්න</h3>
+            <p class="text-xs text-slate-500 mt-0.5">බැංකු ගිණුමට මුදල් බැර කර Slip පත (Photo/PDF) මෙතැනින් යොමු කරන්න. එය Google Drive වෙත ස්වයංක්‍රීයව සුරැකී භාණ්ඩාගාරික වෙත යොමු වේ.</p>
           </div>
-          <div class="kpi-card" style="--accent: #3b82f6;">
-            <div class="kpi-label">Bank Account (බැංකු ගිණුම)</div>
-            <div id="kpiBank" class="kpi-value" style="color:#60a5fa;">Rs. 0.00</div>
-            <div class="kpi-foot">Society Savings / Current Balance</div>
-          </div>
-          <div class="kpi-card" style="--accent: #8b5cf6;">
-            <div class="kpi-label">Total Society Funds (මුළු අරමුදල)</div>
-            <div id="kpiTotalFunds" class="kpi-value" style="color:#c4b5fd;">Rs. 0.00</div>
-            <div class="kpi-foot">Cash in Hand + Bank Account</div>
-          </div>
-          <div class="kpi-card" style="--accent: #f59e0b;">
-            <div class="kpi-label">Active Loans Receivable (අයවිය යුතු ණය)</div>
-            <div id="kpiLoansRec" class="kpi-value" style="color:#fbbf24;">Rs. 0.00</div>
-            <div id="kpiLoansCount" class="kpi-foot">0 Ongoing Loans</div>
+          <div class="bg-teal-50 border border-teal-200 rounded-xl p-3 text-xs">
+            <p class="font-bold text-teal-900" id="mpBankName">Bank Name</p>
+            <p class="font-mono font-bold text-teal-800 text-sm mt-0.5" id="mpBankAccNo">000-0-000-0-0000000</p>
+            <p class="text-[11px] text-teal-700" id="mpBankAccName">Account Name</p>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">📌 Constitution & Monthly Fee Rules (2025.09.22)</div>
-            </div>
-            <div style="font-size:13px; line-height:1.7; color:var(--text-secondary);">
-              <div>• <b>මාසික සාමාජික ගාස්තුව:</b> සාමාජික මුදල Rs. 400 + ශිෂ්‍ය සුබසාධන Rs. 100 + ලේඛන ගාස්තු Rs. 50 = <b style="color:#fff;">Rs. 550.00</b> (+ ණය වාරිකය).</div>
-              <div>• <b>ගෙවිය යුතු අවසන් දිනය:</b> සෑම මසකම <b style="color:#34d399;">25 වැනි දිනට පෙර</b>.</div>
-              <div>• <b>සාමාජිකත්වය අවලංගු වීම:</b> මාස 3ක් අඛණ්ඩව නොගෙවුවහොත් සාමාජිකත්වය හා දීමනා අවලංගු වේ.</div>
-              <div>• <b>ණය සීමාව (ව්‍යවස්ථාව 10):</b> ප්‍රාග්ධනය &gt; Rs. 6,000 නම් උපරිම <b style="color:#fbbf24;">Rs. 20,000/-</b> (8% වාර්ෂික පොලිය, උපරිම වාරික 15).</div>
-            </div>
+        <form onsubmit="event.preventDefault(); submitMemberOnlineSlip();" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">අදාළ මාසය (For Month)</label>
+            <input id="mpSlipMonth" type="month" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
           </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ගෙවූ මුදල (Amount Paid - Rs.)</label>
+            <input id="mpSlipAmount" type="number" step="0.01" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-teal-800" />
+            <p id="mpDueBreakdown" class="text-[11px] text-slate-500 mt-1">සාමාජික: 400 + ශිෂ්‍ය: 100 + ලිපි: 50</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">බැංකු යොමු අංකය (Reference No.)</label>
+            <input id="mpSlipRef" type="text" required placeholder="උදා: TRF-984512" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bank Slip ඡායාරූපය හෝ PDF ගොනුව (Image / PDF)</label>
+            <input id="mpSlipFile" type="file" accept="image/*,application/pdf" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-700 file:text-white file:font-semibold" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md">
+              Slip පත ඉදිරිපත් කරන්න (Submit)
+            </button>
+          </div>
+        </form>
+      </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">⚠️ Pending Online Slips & 3-Month Arrears Alerts</div>
-            </div>
-            <div id="dashAlertsArea" style="font-size:13px;"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🕒 Recent Cash & Bank Transactions</div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Date</th><th>Account</th><th>Category</th><th>Description</th><th class="num">Credit (IN)</th><th class="num">Debit (OUT)</th></tr>
+      <!-- Member Payment & Claims History -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card p-4">
+          <h4 class="text-sm font-bold text-slate-900 mb-3">මගේ ගෙවීම් ඉතිහාසය (My Receipts)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 uppercase">
+                <tr>
+                  <th class="p-2">මාසය</th>
+                  <th class="p-2">මුදල (Rs.)</th>
+                  <th class="p-2">තත්ත්වය</th>
+                  <th class="p-2">Slip</th>
+                </tr>
               </thead>
-              <tbody id="dashRecentTxns"></tbody>
+              <tbody id="mpReceiptsBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
         </div>
-      </section>
+        <div class="glass-card p-4">
+          <h4 class="text-sm font-bold text-slate-900 mb-3">ලබාගත් සුබසාධන දීමනා (My Claims)</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 uppercase">
+                <tr>
+                  <th class="p-2">දිනය</th>
+                  <th class="p-2">කාරණය</th>
+                  <th class="p-2">මුදල (Rs.)</th>
+                </tr>
+              </thead>
+              <tbody id="mpClaimsBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
 
-      <!-- 2. MEMBER RECEIPTS VIEW -->
-      <section id="view-receipts" class="hidden">
-        <div class="grid-form-table">
-          <div class="card">
-            <div class="card-header"><div class="card-title">🧾 Issue / Record Member Receipt</div></div>
-            <div class="form-group">
-              <label>Select Member (සාමාජිකයා තෝරන්න)</label>
-              <select id="rcpMember" onchange="onReceiptMemberChange()"></select>
+  <!-- ===================================================================== -->
+  <!-- 3. TREASURER / ADMIN EXECUTIVE PORTAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="adminPortalView" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header id="appHeader" class="bg-slate-900 text-white px-4 py-3 sticky top-0 z-30 shadow-md no-print">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center font-extrabold text-sm">WS</div>
+          <div>
+            <h1 class="text-sm md:text-base font-bold leading-tight">ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනය - සුබසාධක සංගමය</h1>
+            <p class="text-[11px] text-slate-400">භාණ්ඩාගාරික පාලන පුවරුව • 9-Tab Cloud Database</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="loadAdminData()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700">
+            ↻ Refresh
+          </button>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-semibold">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row gap-4 p-3 md:p-5 pb-24 md:pb-8">
+      <!-- Desktop Sidebar Navigation -->
+      <aside id="desktopSidebar" class="hidden md:flex flex-col w-60 shrink-0 gap-1.5 no-print">
+        <button onclick="navTo('dashboard')" data-nav="dashboard" class="nav-btn active text-left px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+          <span>📊 ප්‍රධාන පුවරුව</span>
+          <span id="sidePendingBadge" class="hidden px-2 py-0.5 text-[11px] rounded-full bg-rose-500 text-white font-bold">0</span>
+        </button>
+        <button onclick="navTo('receipts')" data-nav="receipts" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          🧾 ලදුපත් (Receipts)
+        </button>
+        <button onclick="navTo('loans')" data-nav="loans" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          💰 ණය (Loans)
+        </button>
+        <button onclick="navTo('claims')" data-nav="claims" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          🎁 සුබසාධන දීමනා
+        </button>
+        <button onclick="navTo('ledger')" data-nav="ledger" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          📒 මුදල් සහ බැංකු පොත
+        </button>
+        <button onclick="navTo('members')" data-nav="members" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          👥 සාමාජිකයින් (Members)
+        </button>
+        <button onclick="navTo('reports')" data-nav="reports" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          🖨️ A4 PDF වාර්තා (6 Reports)
+        </button>
+        <button onclick="navTo('settings')" data-nav="settings" class="nav-btn text-left px-4 py-3 rounded-xl text-sm text-slate-700 hover:bg-white">
+          ⚙️ ගාස්තු, සැකසුම් &amp; Audit
+        </button>
+      </aside>
+
+      <!-- Main Admin Content Container -->
+      <main class="flex-1 min-w-0 space-y-5">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="admin-view space-y-5">
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="glass-card p-4 border-l-4 border-l-emerald-600">
+              <p class="text-xs text-slate-500 font-semibold">අතේ ඇති මුදල් (Cash in Hand)</p>
+              <p id="kpiCash" class="text-lg md:text-2xl font-extrabold text-slate-900 mt-1">Rs. 0.00</p>
             </div>
-            <div class="form-group">
-              <label>WhatsApp අංකය (94 සමඟ - උදා: 94712345678)</label>
-              <input type="text" id="rcpPhone" placeholder="94712345678" />
+            <div class="glass-card p-4 border-l-4 border-l-blue-600">
+              <p class="text-xs text-slate-500 font-semibold">බැංකු ශේෂය (Bank Balance)</p>
+              <p id="kpiBank" class="text-lg md:text-2xl font-extrabold text-slate-900 mt-1">Rs. 0.00</p>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Receipt Date</label>
-                <input type="date" id="rcpDate" />
-              </div>
-              <div class="form-group">
-                <label>For Month (මාසය)</label>
-                <input type="month" id="rcpMonth" />
-              </div>
+            <div class="glass-card p-4 border-l-4 border-l-teal-600">
+              <p class="text-xs text-slate-500 font-semibold">මුළු අරමුදල (Total Funds)</p>
+              <p id="kpiTotalFunds" class="text-lg md:text-2xl font-extrabold text-teal-800 mt-1">Rs. 0.00</p>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Previous Balance (පෙර ශේෂය)</label>
-                <input type="number" step="0.01" id="rcpPrevBal" oninput="recalcReceipt()" />
-              </div>
-              <div class="form-group">
-                <label>Loan Installment (ණය වාරිකය)</label>
-                <input type="number" step="0.01" id="rcpLoanInst" oninput="recalcReceipt()" />
-              </div>
+            <div class="glass-card p-4 border-l-4 border-l-amber-500">
+              <p class="text-xs text-slate-500 font-semibold">අයවිය යුතු ණය (Loans Receivable)</p>
+              <p id="kpiLoanRec" class="text-lg md:text-2xl font-extrabold text-amber-700 mt-1">Rs. 0.00</p>
+              <p id="kpiLoanCnt" class="text-[11px] text-slate-500 mt-0.5">ක්‍රියාකාරී ණය: 0</p>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Membership Fee</label>
-                <input type="number" id="rcpMemFee" value="400" oninput="recalcReceipt()" />
-              </div>
-              <div class="form-group">
-                <label>Student Welfare</label>
-                <input type="number" id="rcpStuFee" value="100" oninput="recalcReceipt()" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Document Fee</label>
-                <input type="number" id="rcpDocFee" value="50" oninput="recalcReceipt()" />
-              </div>
-              <div class="form-group">
-                <label>Other / Stamp / Arrears</label>
-                <input type="number" step="0.01" id="rcpOtherFee" value="0" oninput="recalcReceipt()" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Total Due (ගෙවිය යුතු මුළු මුදල)</label>
-                <input type="number" step="0.01" id="rcpTotalDue" readonly style="color:#fbbf24; font-weight:700;" />
-              </div>
-              <div class="form-group">
-                <label>Amount Paid (ගෙවූ මුදල)</label>
-                <input type="number" step="0.01" id="rcpPaid" oninput="recalcReceipt()" style="border-color:var(--emerald); font-weight:700;" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>New Balance (ඉදිරි ශේෂය)</label>
-                <input type="number" step="0.01" id="rcpNewBal" readonly />
-              </div>
-              <div class="form-group">
-                <label>Payment Method</label>
-                <select id="rcpMethod">
-                  <option value="Cash">Cash (අත්පිට මුදල්)</option>
-                  <option value="Online Transfer">Online Transfer (බැංකු මාරු)</option>
-                  <option value="Bank Deposit">Bank Deposit (බැංකු තැන්පතු)</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Bank / Slip Reference No</label>
-              <input type="text" id="rcpRef" placeholder="e.g. TXN123456 or -" />
-            </div>
-            <div class="form-group">
-              <label>Upload Bank Slip Photo/PDF (Optional)</label>
-              <input type="file" id="rcpSlipFile" accept="image/*,.pdf" />
-            </div>
-            <div class="form-group" style="display:flex; align-items:center; gap:8px; background:rgba(22,163,74,0.12); border:1px solid rgba(34,197,94,0.3); padding:9px 12px; border-radius:8px;">
-              <input type="checkbox" id="rcpSendWa" checked style="width:16px; height:16px; accent-color:#16a34a; cursor:pointer;" />
-              <label for="rcpSendWa" style="margin:0; color:#86efac; cursor:pointer; font-size:12px;">
-                Save කළ පසු WhatsApp Receipt පණිවිඩය යවන්න
-              </label>
-            </div>
-            <button class="btn btn-primary" style="width:100%;" onclick="submitReceipt()">💾 Save & Verify Receipt</button>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">📋 Member Receipts & Online Slip Verification</div>
-              <div style="display:flex; gap:8px;">
-                <select id="rcpStatusFilter" onchange="renderReceiptsTable()" style="width:160px;">
-                  <option value="ALL">All Receipts</option>
-                  <option value="Pending">Pending Online Slips</option>
-                  <option value="Verified">Verified Only</option>
-                </select>
-                <input type="text" id="rcpSearch" placeholder="Search member..." oninput="renderReceiptsTable()" style="width:180px;" />
+          <!-- Pending Online Slips Verification Queue -->
+          <div class="glass-card p-4 md:p-5 border-t-4 border-t-amber-500">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">විමර්ශනයට ඇති Online Bank Slips (Pending Verification)</h2>
+                <p class="text-xs text-slate-500">සාමාජිකයින් විසින් Google Drive වෙත Upload කළ Bank Slips පරීක්ෂා කර Approve කරන්න.</p>
+              </div>
+              <span id="dashPendingCount" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">0 Pending</span>
+            </div>
+            <div id="pendingSlipsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Quick Actions & Arrears Alert -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="glass-card p-4">
+              <h3 class="text-sm font-bold text-slate-900 mb-3">ක්ෂණික ක්‍රියාමාර්ග (Quick Actions)</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="navTo('receipts')" class="p-3 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-left">
+                  <p class="text-xs font-bold text-teal-900">+ නව ලදුපතක්</p>
+                  <p class="text-[11px] text-teal-700">මාසික ගාස්තු / වාරික</p>
+                </button>
+                <button onclick="navTo('loans')" class="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-left">
+                  <p class="text-xs font-bold text-blue-900">+ නව ණයක්</p>
+                  <p class="text-[11px] text-blue-700">ව්‍යවස්ථාව 10 අනුව</p>
+                </button>
+                <button onclick="navTo('claims')" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-left">
+                  <p class="text-xs font-bold text-purple-900">+ සුබසාධන දීමනාවක්</p>
+                  <p class="text-[11px] text-purple-700">මංගල / අවමංගල / රෝග</p>
+                </button>
+                <button onclick="navTo('reports')" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-left">
+                  <p class="text-xs font-bold text-slate-900">🖨️ A4 PDF වාර්තා</p>
+                  <p class="text-[11px] text-slate-600">Pay Sheet, Cashbook, Bank</p>
+                </button>
               </div>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Receipt ID</th><th>Date</th><th>Member</th><th>Month</th><th class="num">Due</th><th class="num">Paid</th><th class="num">Balance</th><th>Method / Slip</th><th>Status</th><th>Action</th></tr>
+
+            <div class="glass-card p-4">
+              <h3 class="text-sm font-bold text-rose-800 mb-2">හිඟ මුදල් අනතුරු ඇඟවීම් (3+ Months Arrears - Clause 6.3)</h3>
+              <div id="arrearsAlertList" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: RECEIPTS -->
+        <section id="view-receipts" class="admin-view hidden space-y-5">
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-4">නව ලදුපතක් නිකුත් කිරීම (Issue Receipt)</h2>
+            <form onsubmit="event.preventDefault(); submitReceipt();" class="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-xs">
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">සාමාජිකයා තෝරන්න (Member)</label>
+                <select id="recMemberSelect" onchange="onReceiptMemberChange()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold"></select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">දිනය (Receipt Date)</label>
+                <input id="recDate" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">අදාළ මාසය (For Month)</label>
+                <input id="recMonth" type="month" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">පෙර ශේෂය (Prev Balance)</label>
+                <input id="recPrevBal" type="number" step="0.01" oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">සාමාජික මුදල (Capital Fee)</label>
+                <input id="recMemFee" type="number" step="0.01" oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ශිෂ්‍ය සුබසාධන (Student)</label>
+                <input id="recStuFee" type="number" step="0.01" oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ලිපිද්‍රව්‍ය ගාස්තු (Doc Fee)</label>
+                <input id="recDocFee" type="number" step="0.01" oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ණය වාරිකය (Loan Inst.)</label>
+                <input id="recLoanInst" type="number" step="0.01" oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold text-amber-800" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">වෙනත් ගාස්තු (Other)</label>
+                <input id="recOtherFee" type="number" step="0.01" value="0" oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-teal-800 mb-1">ගෙවිය යුතු මුළු මුදල (Total Due)</label>
+                <input id="recTotalDue" type="number" step="0.01" readonly class="w-full px-3 py-2 rounded-xl border border-teal-300 bg-teal-50 font-extrabold text-teal-900" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ගෙවූ මුදල (Amount Paid)</label>
+                <input id="recAmountPaid" type="number" step="0.01" required oninput="recalcReceipt()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-extrabold text-slate-900" />
+              </div>
+
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ගෙවීමේ ක්‍රමය (Method)</label>
+                <select id="recMethod" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                  <option value="Cash">Cash (මුදල්)</option>
+                  <option value="Bank Deposit">Bank Deposit</option>
+                  <option value="Online Transfer">Online Transfer</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">යොමු අංකය (Reference)</label>
+                <input id="recRef" type="text" value="-" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">නව ශේෂය (New Balance)</label>
+                <input id="recNewBal" type="number" step="0.01" readonly class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-100 font-bold" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold shadow">
+                  ලදුපත සුරකින්න (Save)
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-slate-900">ලදුපත් ලේඛනය (Recent Receipts)</h3>
+              <input id="recSearchInput" type="text" oninput="renderReceiptsTable()" placeholder="නම හෝ අංකය සොයන්න..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase">
+                  <tr>
+                    <th class="p-2.5">Receipt ID</th>
+                    <th class="p-2.5">දිනය</th>
+                    <th class="p-2.5">සාමාජිකයා</th>
+                    <th class="p-2.5">මාසය</th>
+                    <th class="p-2.5 text-right">ගෙවූ මුදල</th>
+                    <th class="p-2.5 text-right">නව ශේෂය</th>
+                    <th class="p-2.5">තත්ත්වය</th>
+                    <th class="p-2.5">ක්‍රියා</th>
+                  </tr>
                 </thead>
-                <tbody id="receiptsTbody"></tbody>
+                <tbody id="receiptsTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 3. LOANS VIEW -->
-      <section id="view-loans" class="hidden">
-        <div class="grid-form-table">
-          <div class="card">
-            <div class="card-header"><div class="card-title">💰 Issue New Welfare Loan (Clause 10)</div></div>
-            <div class="form-group">
-              <label>Select Member</label>
-              <select id="lnMember" onchange="onLoanMemberChange()"></select>
-            </div>
-            <div id="lnEligibilityBox" class="info-box">Select a member to verify Constitution Clause 10 eligibility.</div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Loan Taken Date</label>
-                <input type="date" id="lnDate" />
+        <!-- VIEW 3: LOANS -->
+        <section id="view-loans" class="admin-view hidden space-y-5">
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-1">නව සුබසාධක ණයක් නිකුත් කිරීම (Issue Welfare Loan)</h2>
+            <p class="text-xs text-slate-500 mb-4">ව්‍යවස්ථාව 10: ප්‍රාග්ධනය රු. 6,000 ට වැඩි නම් උපරිම රු. 20,000 (8% වාර්ෂික පොලී, උපරිම වාරික 15).</p>
+            <div id="loanEligibilityBanner" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+            <form onsubmit="event.preventDefault(); submitLoan();" class="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-xs">
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">ණය ඉල්ලුම්කරු (Member)</label>
+                <select id="loanMemberSelect" onchange="onLoanMemberChange()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold"></select>
               </div>
-              <div class="form-group">
-                <label>Principal Amount (Max Rs. 20,000)</label>
-                <input type="number" id="lnPrincipal" value="20000" max="20000" oninput="recalcLoan()" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ණය මුදල (Principal Rs.)</label>
+                <input id="loanPrincipal" type="number" value="20000" max="20000" required oninput="recalcLoan()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold" />
               </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Interest Rate (% p.a.)</label>
-                <input type="number" id="lnRate" value="8" readonly />
-              </div>
-              <div class="form-group">
-                <label>Installments (Max 15 Months)</label>
-                <select id="lnInstallments" onchange="recalcLoan()">
-                  <option value="12">12 Months</option>
-                  <option value="15">15 Months</option>
-                  <option value="10">10 Months</option>
-                  <option value="6">6 Months</option>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">වාරික ගණන (Installments)</label>
+                <select id="loanInstallments" onchange="recalcLoan()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold">
+                  <option value="10">මාස 10 (10 Months)</option>
+                  <option value="12" selected>මාස 12 (12 Months)</option>
+                  <option value="15">මාස 15 (15 Months)</option>
                 </select>
               </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Total Payable (Principal + Interest)</label>
-                <input type="number" id="lnTotalPayable" readonly style="color:#fbbf24; font-weight:700;" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">නිකුත් කරන දිනය</label>
+                <input id="loanDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
               </div>
-              <div class="form-group">
-                <label>Monthly Installment</label>
-                <input type="number" id="lnMonthly" readonly style="color:#34d399; font-weight:700;" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ගිණුම (Account)</label>
+                <select id="loanAccount" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                  <option value="Bank Account">Bank Account (බැංකු ගිණුම)</option>
+                  <option value="Cash in Hand">Cash in Hand (අතේ ඇති මුදල්)</option>
+                </select>
               </div>
+              <div>
+                <label class="block font-bold text-amber-800 mb-1">මුළු ගෙවිය යුතු මුදල / වාරිකය</label>
+                <input id="loanSummaryCalc" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 font-bold text-amber-900" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold shadow">
+                  ණය අනුමත කරන්න
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">ණය ලේඛනය (Loans Register)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase">
+                  <tr>
+                    <th class="p-2.5">Loan ID</th>
+                    <th class="p-2.5">සාමාජිකයා</th>
+                    <th class="p-2.5 text-right">ණය මුදල</th>
+                    <th class="p-2.5 text-center">වාරික</th>
+                    <th class="p-2.5 text-right">මාසික වාරිකය</th>
+                    <th class="p-2.5 text-right">ඉතිරි ශේෂය</th>
+                    <th class="p-2.5">තත්ත්වය</th>
+                    <th class="p-2.5">ක්‍රියා</th>
+                  </tr>
+                </thead>
+                <tbody id="loansTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Disburse From Account</label>
-                <select id="lnAccount">
+          </div>
+        </section>
+
+        <!-- VIEW 4: WELFARE CLAIMS -->
+        <section id="view-claims" class="admin-view hidden space-y-5">
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-1">සුබසාධන දීමනා නිකුත් කිරීම (Welfare Claims - Sec. 9)</h2>
+            <p class="text-xs text-slate-500 mb-4">Welfare_Event_Types වගුවෙන් නිල දීමනා අගයන් ස්වයංක්‍රීයව ලබා ගනී.</p>
+            <div id="claimQuotaBanner" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+            <form onsubmit="event.preventDefault(); submitClaim();" class="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-xs">
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">සාමාජිකයා (Member)</label>
+                <select id="claimMemberSelect" onchange="onClaimSelectionChange()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold"></select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">නිල සුබසාධන අවස්ථාව (Official Welfare Event)</label>
+                <select id="claimEventSelect" onchange="onClaimSelectionChange()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold"></select>
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">දීමනා මුදල (Amount Rs.)</label>
+                <input id="claimAmount" type="number" step="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-purple-900" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">දිනය (Claim Date)</label>
+                <input id="claimDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ගිණුම (Account)</label>
+                <select id="claimAccount" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
                   <option value="Bank Account">Bank Account</option>
                   <option value="Cash in Hand">Cash in Hand</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label>Cheque / Voucher Ref</label>
-                <input type="text" id="lnRef" placeholder="Voucher No." />
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold shadow">
+                  දීමනාව ගෙවන්න (Pay Claim)
+                </button>
               </div>
-            </div>
-            <button class="btn btn-primary" style="width:100%;" onclick="submitLoan()">✅ Approve & Disburse Loan</button>
+            </form>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">📊 Member Loans & Installment Tracker</div>
-              <select id="lnFilter" onchange="renderLoansTable()" style="width:170px;">
-                <option value="ONGOING">Ongoing Loans Only</option>
-                <option value="ALL">All Loans (Active + Past)</option>
-                <option value="COMPLETED">Completed Loans</option>
-              </select>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Loan ID</th><th>Member</th><th>Date</th><th class="num">Principal</th><th class="num">Total Payable</th><th>Progress</th><th class="num">Monthly</th><th class="num">Remaining</th><th>Status</th><th>Action</th></tr>
+          <div class="glass-card p-4">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">ගෙවූ සුබසාධන දීමනා (Claims History)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase">
+                  <tr>
+                    <th class="p-2.5">Claim ID</th>
+                    <th class="p-2.5">දිනය</th>
+                    <th class="p-2.5">සාමාජිකයා</th>
+                    <th class="p-2.5">වර්ගය</th>
+                    <th class="p-2.5">විස්තරය</th>
+                    <th class="p-2.5 text-right">මුදල (Rs.)</th>
+                  </tr>
                 </thead>
-                <tbody id="loansTbody"></tbody>
+                <tbody id="claimsTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 4. WELFARE CLAIMS VIEW -->
-      <section id="view-claims" class="hidden">
-        <div class="grid-form-table">
-          <div class="card">
-            <div class="card-header"><div class="card-title">🏥 Approve Welfare Benefit (Clause 9 & 11)</div></div>
-            <div class="form-group">
-              <label>Select Member</label>
-              <select id="clmMember" onchange="onClaimMemberChange()"></select>
-            </div>
-            <div id="clmLimitBox" class="info-box">Select a member to check lifetime Ceremony (Max 5) & Funeral (Max 5) limits.</div>
-            <div class="form-group">
-              <label>Benefit Category (ව්‍යවස්ථාව 9)</label>
-              <select id="clmCategory" onchange="onClaimCategoryChange()">
-                <option value="Ceremony">Ceremony (මංගල අවස්ථා - Rs. 10,000 | Max 5)</option>
-                <option value="Funeral">Funeral (අවමංගල අවස්ථා - Rs. 20,000 | Max 5)</option>
-                <option value="Critical Disease">Critical Disease (අසාධ්‍ය රෝග - Rs. 4,000)</option>
-                <option value="Member Death">Member Death (සාමාජික අභාවය - Rs. 20,000 + 100% Capital)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Occasion / Relationship Detail (ව්‍යවස්ථාව 11)</label>
-              <select id="clmDetail"></select>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Claim Date</label>
-                <input type="date" id="clmDate" />
+        <!-- VIEW 5: CASH & BANK LEDGER -->
+        <section id="view-ledger" class="admin-view hidden space-y-5">
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-3">නව මුදල් / බැංකු ගනුදෙනුවක් (New Ledger Entry)</h2>
+            <form onsubmit="event.preventDefault(); submitLedgerEntry();" class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">දිනය</label>
+                <input id="ledDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
               </div>
-              <div class="form-group">
-                <label>Allowance Amount (LKR)</label>
-                <input type="number" id="clmAmount" value="10000" style="font-weight:700; color:#34d399;" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ගිණුම (Account)</label>
+                <select id="ledAccount" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                  <option value="Bank Account">Bank Account</option>
+                  <option value="Cash in Hand">Cash in Hand</option>
+                </select>
               </div>
-            </div>
-            <div class="form-group">
-              <label>Pay From Account</label>
-              <select id="clmAccount">
-                <option value="Bank Account">Bank Account</option>
-                <option value="Cash in Hand">Cash in Hand</option>
-              </select>
-            </div>
-            <button class="btn btn-primary" style="width:100%;" onclick="submitClaim()">💸 Approve & Disburse Benefit</button>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">📜 Welfare Claims Register</div>
-              <input type="text" id="clmSearch" placeholder="Search member or occasion..." oninput="renderClaimsTable()" style="width:220px;" />
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Claim ID</th><th>Date</th><th>Member</th><th>Category</th><th>Occasion Detail</th><th class="num">Amount</th><th>Status</th><th>Action</th></tr>
-                </thead>
-                <tbody id="claimsTbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. MEMBERS & RETIREMENT CALCULATOR VIEW -->
-      <section id="view-members" class="hidden">
-        <div class="card" style="margin-bottom:18px;">
-          <div class="card-header">
-            <div class="card-title">👥 Members Directory & Constitution Clause 9.6 Retirement Gratuity</div>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="memSearch" placeholder="Search ID or Name..." oninput="renderMembersTable()" style="width:220px;" />
-              <button class="btn btn-primary" onclick="openMemberModal()">+ Add / Edit Member</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Member ID</th><th>Name (English / සිංහල)</th><th>Joined</th><th>Retire Date</th><th>Yrs</th>
-                  <th>Status</th><th class="num">Capital (LKR)</th><th class="num">Due/Credit</th>
-                  <th>Claims (C/F/D)</th><th class="num">Est. Gratuity (9.6)</th><th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="membersTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. CASH & BANK LEDGER VIEW -->
-      <section id="view-cashbank" class="hidden">
-        <div class="grid-form-table">
-          <div class="card">
-            <div class="card-header"><div class="card-title">🏦 Record Cash / Bank Entry</div></div>
-            <div class="form-group">
-              <label>Account</label>
-              <select id="ledAccount">
-                <option value="Bank Account">Bank Account</option>
-                <option value="Cash in Hand">Cash in Hand</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Transaction Type</label>
-                <select id="ledType">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">වර්ගය (Type)</label>
+                <select id="ledType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
                   <option value="CREDIT (IN)">CREDIT (IN - ලැබීම්)</option>
                   <option value="DEBIT (OUT)">DEBIT (OUT - ගෙවීම්)</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label>Date</label>
-                <input type="date" id="ledDate" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">මුදල (Rs.)</label>
+                <input id="ledAmount" type="number" step="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
               </div>
-            </div>
-            <div class="form-group">
-              <label>Category</label>
-              <select id="ledCategory">
-                <option value="Bank Deposit / Transfer">Bank Deposit / Cash-to-Bank Transfer</option>
-                <option value="Bank Interest">Bank Interest Income</option>
-                <option value="Stationery & Admin">Stationery & Printing Expense</option>
-                <option value="Annual Meeting / Welfare Event">Annual Meeting / Event Expense</option>
-                <option value="Other Income / Expense">Other Income / Expense</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Amount (LKR)</label>
-                <input type="number" step="0.01" id="ledAmount" />
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">විස්තරය (Description)</label>
+                <input id="ledDesc" type="text" required placeholder="උදා: බැංකු පොලී / ලිපිද්‍රව්‍ය" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
               </div>
-              <div class="form-group">
-                <label>Voucher / Ref No</label>
-                <input type="text" id="ledRef" placeholder="-" />
+              <div class="md:col-span-5 flex justify-end">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
+                  ගනුදෙනුව ඇතුළත් කරන්න
+                </button>
               </div>
-            </div>
-            <div class="form-group">
-              <label>Description</label>
-              <input type="text" id="ledDesc" placeholder="Enter transaction details..." />
-            </div>
-            <button class="btn btn-primary" style="width:100%;" onclick="submitLedgerEntry()">💾 Post to Ledger</button>
+            </form>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">📒 Cash in Hand & Bank Account Ledger</div>
-              <select id="ledAccFilter" onchange="renderLedgerTable()" style="width:180px;">
-                <option value="ALL">All Accounts</option>
-                <option value="Cash in Hand">Cash in Hand</option>
-                <option value="Bank Account">Bank Account</option>
+          <div class="glass-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-slate-900">ගිණුම් ලෙජරය (Cash &amp; Bank Ledger)</h3>
+              <select id="ledFilterAcc" onchange="renderLedgerTable()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="ALL">සියලුම ගිණුම් (All Accounts)</option>
+                <option value="Cash in Hand">Cash in Hand පමණි</option>
+                <option value="Bank Account">Bank Account පමණි</option>
               </select>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr><th>Txn ID</th><th>Date</th><th>Account</th><th>Category</th><th>Description</th><th class="num">Credit (IN)</th><th class="num">Debit (OUT)</th></tr>
+            <div class="overflow-x-auto max-h-[500px]">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase sticky top-0">
+                  <tr>
+                    <th class="p-2.5">දිනය</th>
+                    <th class="p-2.5">ගිණුම</th>
+                    <th class="p-2.5">විස්තරය</th>
+                    <th class="p-2.5 text-right text-emerald-700">ලැබීම් (Cr)</th>
+                    <th class="p-2.5 text-right text-rose-700">ගෙවීම් (Dr)</th>
+                  </tr>
                 </thead>
-                <tbody id="ledgerTbody"></tbody>
+                <tbody id="ledgerTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 7. BANK & CASH STATEMENT VIEW -->
-      <section id="view-statement" class="hidden">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">📑 Bank & Cash Book Statement — Receipts (IN) & Payments (OUT)</div>
-            <button class="btn btn-primary" onclick="printStatement()">🖨️ Print Official Statement</button>
+        <!-- VIEW 6: MEMBERS DIRECTORY -->
+        <section id="view-members" class="admin-view hidden space-y-4">
+          <div class="glass-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">සාමාජික නාමලේඛනය (Members Directory)</h2>
+              <p class="text-xs text-slate-500">සාමාජිකයින්ගේ ප්‍රාග්ධනය, ශේෂය, PIN සහ විශ්‍රාම පාරිතෝෂික ඇස්තමේන්තු.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="memSearchInput" type="text" oninput="renderMembersTable()" placeholder="සාමාජිකයා සොයන්න..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+              <button onclick="openMemberModal(null)" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">
+                + නව සාමාජිකයෙක්
+              </button>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Txn ID</th><th>Date</th><th>Account</th><th>Type</th><th>Description</th><th>Ref</th><th class="num">Credit (IN)</th><th class="num">Debit (OUT)</th><th class="num">Running Balance</th></tr>
+
+          <div class="glass-card p-4 overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 uppercase">
+                <tr>
+                  <th class="p-2.5">ID</th>
+                  <th class="p-2.5">නම (Name)</th>
+                  <th class="p-2.5">තත්ත්වය</th>
+                  <th class="p-2.5 text-right">ප්‍රාග්ධනය (Capital)</th>
+                  <th class="p-2.5 text-right">වත්මන් ශේෂය</th>
+                  <th class="p-2.5 text-right">පාරිතෝෂික ඇස්ත.</th>
+                  <th class="p-2.5">ක්‍රියා</th>
+                </tr>
               </thead>
-              <tbody id="statementTbody"></tbody>
+              <tbody id="membersTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        <!-- VIEW 7: ALL 6 A4 PRINTABLE PDF REPORTS -->
+        <section id="view-reports" class="admin-view hidden space-y-5">
+          <div class="glass-card p-5 no-print">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">වාර්තා සහ A4 PDF මුද්‍රණ මධ්‍යස්ථානය (All 6 Reports Hub)</h2>
+                <p class="text-xs text-slate-500">ඕනෑම වාර්තාවක් තෝරා A4 PDF ලෙස Save හෝ Print කරගත හැක.</p>
+              </div>
+              <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-lg flex items-center gap-2">
+                🖨️ A4 PDF ලෙස Print / Download කරන්න
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <button onclick="generateReport('paysheet')" data-rep="paysheet" class="rep-btn p-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-left">
+                <p class="text-xs font-extrabold text-teal-900">1. Pay Sheet</p>
+                <p class="text-[11px] text-teal-700">මාසික අයකිරීම්</p>
+              </button>
+              <button onclick="generateReport('cashbook')" data-rep="cashbook" class="rep-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left">
+                <p class="text-xs font-extrabold text-slate-900">2. Cashbook</p>
+                <p class="text-[11px] text-slate-500">මුදල් පොත</p>
+              </button>
+              <button onclick="generateReport('bank')" data-rep="bank" class="rep-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left">
+                <p class="text-xs font-extrabold text-slate-900">3. Bank Statement</p>
+                <p class="text-[11px] text-slate-500">බැංකු වාර්තාව</p>
+              </button>
+              <button onclick="generateReport('loans')" data-rep="loans" class="rep-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left">
+                <p class="text-xs font-extrabold text-slate-900">4. Loans Report</p>
+                <p class="text-[11px] text-slate-500">ණය වාර්තාව</p>
+              </button>
+              <button onclick="generateReport('receipts')" data-rep="receipts" class="rep-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left">
+                <p class="text-xs font-extrabold text-slate-900">5. Receipts</p>
+                <p class="text-[11px] text-slate-500">ලදුපත් වාර්තාව</p>
+              </button>
+              <button onclick="generateReport('members')" data-rep="members" class="rep-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left">
+                <p class="text-xs font-extrabold text-slate-900">6. Members List</p>
+                <p class="text-[11px] text-slate-500">සාමාජික නාමලේඛනය</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable A4 Preview Container -->
+          <div id="printAreaWrapper" class="glass-card p-6 bg-white">
+            <div id="reportOutputContainer"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: RATES, SETTINGS & AUDIT LOG -->
+        <section id="view-settings" class="admin-view hidden space-y-5">
+          <!-- Charge Rates Manager -->
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-1">1. මාසික ගාස්තු අනුපාත (Charge_Rates Tab)</h2>
+            <p class="text-xs text-slate-500 mb-3">මෙහි අගයන් වෙනස් කළ විට නව ලදුපත් සහ සාමාජික ගෙවීම් වලට ස්වයංක්‍රීයව යාවත්කාලීන වේ.</p>
+            <div id="chargeRatesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Welfare Event Rates Manager -->
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-1">2. සුබසාධන දීමනා අනුපාත (Welfare_Event_Types Tab)</h2>
+            <p class="text-xs text-slate-500 mb-3">ව්‍යවස්ථාව 9 වගන්තියට අදාළ දීමනා මුදල් වෙනස් කිරීම.</p>
+            <div class="overflow-x-auto max-h-72">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase sticky top-0">
+                  <tr>
+                    <th class="p-2">Code</th>
+                    <th class="p-2">අවස්ථාව (Event)</th>
+                    <th class="p-2">සීමාව</th>
+                    <th class="p-2">මුදල (Rs.)</th>
+                    <th class="p-2">Save</th>
+                  </tr>
+                </thead>
+                <tbody id="eventRatesBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bank & Society Settings -->
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-3">3. සංගමයේ බැංකු ගිණුම් සහ නිලධාරී සැකසුම් (Settings Tab)</h2>
+            <form onsubmit="event.preventDefault(); saveSocietySettings();" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">බැංකුවේ නම (Bank Name)</label>
+                <input id="setBankName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">බැංකු ගිණුම් අංකය (Account No.)</label>
+                <input id="setBankAccNo" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ගිණුම් හිමියාගේ නම (Account Holder)</label>
+                <input id="setBankAccName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Google Drive Slips Folder Name</label>
+                <input id="setDriveFolder" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">සභාපති (Hon. President)</label>
+                <input id="setPresident" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">ලේකම් (Hon. Secretary)</label>
+                <input id="setSecretary" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">භාණ්ඩාගාරික (Hon. Treasurer)</label>
+                <input id="setTreasurer" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">පරිපාලක මුරපදය (Admin PIN)</label>
+                <input id="setAdminPin" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+              </div>
+              <div class="md:col-span-2 flex justify-end">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold">
+                  සැකසුම් සුරකින්න (Save Settings)
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Audit Log Viewer -->
+          <div class="glass-card p-5">
+            <h2 class="text-base font-bold text-slate-900 mb-1">4. පද්ධති ක්‍රියාකාරකම් වාර්තාව (Audit_Log Tab)</h2>
+            <p class="text-xs text-slate-500 mb-3">සියලුම පිවිසුම්, ලදුපත් අනුමත කිරීම්, ණය සහ සැකසුම් වෙනස්කිරීම් ස්වයංක්‍රීයව සටහන් වේ.</p>
+            <div class="overflow-x-auto max-h-72">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase sticky top-0">
+                  <tr>
+                    <th class="p-2">වේලාව (Time)</th>
+                    <th class="p-2">Actor</th>
+                    <th class="p-2">Action</th>
+                    <th class="p-2">විස්තරය</th>
+                  </tr>
+                </thead>
+                <tbody id="auditLogBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex justify-around py-2 px-1 shadow-lg no-print">
+      <button onclick="navTo('dashboard')" data-mnav="dashboard" class="mobile-nav-btn active flex flex-col items-center text-[10px] text-slate-500">
+        <span class="text-base">📊</span><span>පුවරුව</span>
+      </button>
+      <button onclick="navTo('receipts')" data-mnav="receipts" class="mobile-nav-btn flex flex-col items-center text-[10px] text-slate-500">
+        <span class="text-base">🧾</span><span>ලදුපත්</span>
+      </button>
+      <button onclick="navTo('loans')" data-mnav="loans" class="mobile-nav-btn flex flex-col items-center text-[10px] text-slate-500">
+        <span class="text-base">💰</span><span>ණය</span>
+      </button>
+      <button onclick="navTo('claims')" data-mnav="claims" class="mobile-nav-btn flex flex-col items-center text-[10px] text-slate-500">
+        <span class="text-base">🎁</span><span>දීමනා</span>
+      </button>
+      <button onclick="navTo('reports')" data-mnav="reports" class="mobile-nav-btn flex flex-col items-center text-[10px] text-slate-500">
+        <span class="text-base">🖨️</span><span>PDF</span>
+      </button>
+      <button onclick="navTo('settings')" data-mnav="settings" class="mobile-nav-btn flex flex-col items-center text-[10px] text-slate-500">
+        <span class="text-base">⚙️</span><span>සැකසුම්</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- MEMBER SELF-SERVICE PORTAL -->
-  <div id="memberShell" class="hidden" style="max-width:960px; margin:0 auto; padding:24px;">
-    <div class="topbar">
-      <div>
-        <div class="brand-badge">සාමාජික ස්වයං-සේවා ද්වාරය (Member Portal)</div>
-        <h2 id="mpName" style="font-size:22px; font-weight:800;">Member Name</h2>
-        <div id="mpSub" class="page-sub">Member ID: -</div>
-      </div>
-      <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+  <!-- Generic Modal -->
+  <div id="genericModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200">
+      <div id="genericModalBody"></div>
     </div>
-
-    <div class="kpi-grid">
-      <div class="kpi-card" style="--accent:#10b981;">
-        <div class="kpi-label">Accumulated Capital (ප්‍රාග්ධනය)</div>
-        <div id="mpCapital" class="kpi-value" style="color:#34d399;">Rs. 0.00</div>
-      </div>
-      <div class="kpi-card" style="--accent:#8b5cf6;">
-        <div class="kpi-label">Est. Retirement Gratuity (9.6)</div>
-        <div id="mpGratuity" class="kpi-value" style="color:#c4b5fd;">Rs. 0.00</div>
-      </div>
-      <div class="kpi-card" style="--accent:#3b82f6;">
-        <div class="kpi-label">Monthly Fee Balance (ශේෂය)</div>
-        <div id="mpBalance" class="kpi-value">Rs. 0.00</div>
-      </div>
-      <div class="kpi-card" style="--accent:#f59e0b;">
-        <div class="kpi-label">Active Loan Balance (ණය ශේෂය)</div>
-        <div id="mpLoanBal" class="kpi-value" style="color:#fbbf24;">Rs. 0.00</div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header"><div class="card-title">📤 Submit Online Bank Slip (බැංකු රිසිට්පත යොමු කරන්න)</div></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>For Month (මාසය)</label>
-            <input type="month" id="mpSlipMonth" />
-          </div>
-          <div class="form-group">
-            <label>Amount Paid (ගෙවූ මුදල - LKR)</label>
-            <input type="number" step="0.01" id="mpSlipAmount" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Bank Reference Number</label>
-          <input type="text" id="mpSlipRef" placeholder="Enter transaction reference..." />
-        </div>
-        <div class="form-group">
-          <label>Upload Slip Photo / PDF</label>
-          <input type="file" id="mpSlipFile" accept="image/*,.pdf" />
-        </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="submitMemberOnlineSlip()">🚀 Submit Slip for Treasurer Verification</button>
-      </div>
-
-      <div class="card">
-        <div class="card-header"><div class="card-title">🏥 My Welfare Benefit Limits (Clause 9)</div></div>
-        <div id="mpLimitsArea" style="font-size:13.5px; line-height:1.9;"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header"><div class="card-title">🧾 My Payment & Receipt History</div></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Receipt ID</th><th>Date</th><th>Month</th><th class="num">Due</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead>
-          <tbody id="mpReceiptsTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL FOR RECEIPT PRINT / MEMBER EDIT / LOAN SETTLEMENT -->
-  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
-    <div id="printArea" class="modal-card"></div>
   </div>
 
   <script>
     // =========================================================================
     // ඔබේ Google Apps Script Web App URL එක පහත උපුටා දැක්වීම් ("") අතරට Paste කරන්න:
-    // උදා: const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycb.../exec";
     // =========================================================================
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwIcxgNDFCCEbx_Ec1h77GyPmBoo7XPLPuvsLOWHJ8Bg9BDr9cShMYguOFp0jw6rLY/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzrTJFQh_KsbKeq1KiD7Fkufx0BpqeErknoBCmLAixi7zuz95PGiWQkUbjPJNEV55tD/exec";
 
     let APP_DATA = null;
     let MP_DATA = null;
+    let CURRENT_REPORT = 'paysheet';
 
     function getGasUrl() {
-      if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.trim().startsWith('http')) {
-        return DEFAULT_GAS_URL.trim();
-      }
+      if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.trim().startsWith('http')) return DEFAULT_GAS_URL.trim();
       try {
         const saved = localStorage.getItem('wsms_gas_url');
         if (saved && saved.trim().startsWith('http')) return saved.trim();
@@ -1003,279 +964,268 @@
 
     function saveGasUrlFromInput() {
       const val = document.getElementById('gasUrlInput').value.trim();
-      if (!val.startsWith('https://script.google.com/')) {
-        return showLoginError('කරුණාකර නිවැරදි Google Apps Script Web App URL එකක් (https://script.google.com/macros/s/.../exec) ඇතුළත් කරන්න.');
-      }
-      try {
-        localStorage.setItem('wsms_gas_url', val);
-      } catch (e) {}
-      document.getElementById('loginErrorMsg').classList.add('hidden');
+      if (!val.startsWith('http')) return toast('කරුණාකර නිවැරදි Web App URL එකක් ඇතුළත් කරන්න.');
+      localStorage.setItem('wsms_gas_url', val);
       updateApiStatusUI();
-      toggleApiConfig();
-      toast('Google Apps Script URL සාර්ථකව Save විය!');
+      document.getElementById('apiConfigPanel').classList.add('hidden');
+      toast('API URL සුරකින ලදී!');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      updateApiStatusUI();
-    });
-
-    /**
-     * Universal RPC Bridge: Works on GitHub Pages (fetch POST) AND inside Google Apps Script
-     */
-    async function callServer(action, ...args) {
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        return new Promise((resolve, reject) => {
+    function callServer(action, ...args) {
+      return new Promise((resolve, reject) => {
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
           google.script.run
             .withSuccessHandler(resolve)
-            .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
-            [action](...args);
-        });
-      }
-
-      const gasUrl = getGasUrl();
-      if (!gasUrl) {
-        document.getElementById('apiConfigPanel').classList.remove('hidden');
-        throw new Error('කරුණාකර පළමුව පහළ ඇති "⚙️ Server URL" හරහා ඔබේ Google Apps Script Web App URL එක ඇතුළත් කර Save කරන්න.');
-      }
-
-      // Use text/plain to avoid CORS preflight (OPTIONS) on Google Apps Script Web Apps
-      const response = await fetch(gasUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify({ action: action, args: args }),
-        redirect: 'follow'
+            .withFailureHandler(err => reject(new Error(err.message || String(err))))[action](...args);
+          return;
+        }
+        const url = getGasUrl();
+        if (!url) {
+          return reject(new Error('කරුණාකර පළමුව Google Apps Script Web App URL එක සම්බන්ධ කරන්න.'));
+        }
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, args })
+        })
+          .then(r => r.json())
+          .then(res => {
+            if (res && res.ok) resolve(res.data);
+            else reject(new Error((res && res.error) || 'Server Error'));
+          })
+          .catch(err => reject(err));
       });
-
-      if (!response.ok) {
-        throw new Error('Server HTTP Error: ' + response.status);
-      }
-
-      const text = await response.text();
-      let parsed;
-      try {
-        parsed = JSON.parse(text);
-      } catch (e) {
-        throw new Error('Google Apps Script වෙතින් JSON ප්‍රතිචාරයක් නොලැබුණි. Code.gs හි doPost() යාවත්කාලීන කර "Anyone" ලෙස Deploy කර ඇත්දැයි පරීක්ෂා කරන්න.');
-      }
-
-      if (!parsed.ok) {
-        throw new Error(parsed.error || 'Unknown Server Error');
-      }
-
-      return parsed.data;
     }
-
-    const CLAIM_OPTIONS = {
-      'Ceremony': [
-        'Housewarming (ගෙට ගෙවැදීම - Max 1)',
-        'First Marriage (පළමු විවාහය)',
-        'Child Birth (දරු ප්‍රසූතිය)',
-        'Daughter Coming of Age (ගැහැණු දරුවෙකු වැඩිවිය පැමිණීම)',
-        'Child Grade 5 Scholarship (5 වසර ශිෂ්‍යත්වය සමත් වීම)',
-        'Child University / College Admission (විශ්ව විද්‍යාල / විද්‍යාපීඨ ප්‍රවේශය)',
-        'Permanent Ordination (ස්ථිර පැවිද්ද හා උපසම්පදාව)',
-        'Student Ordination (ශිෂ්‍යයෙකු පැවිදි කිරීම)',
-        'Promotion / Office Assumption (පදවි සම්ප්‍රාප්තිය)'
-      ],
-      'Funeral': [
-        'Funeral - Mother (මව)',
-        'Funeral - Father (පියා)',
-        'Funeral - Spouse (කලත්‍රයා)',
-        'Funeral - Unmarried Child >3m (අවිවාහක දරුවා)',
-        'Funeral - Spouse Mother (කලත්‍රයාගේ මව)',
-        'Funeral - Spouse Father (කලත්‍රයාගේ පියා)',
-        'Funeral - Ordained Teacher/Student/Brother (පැවිදි ආචාර්ය/ශිෂ්‍ය/සහෝදර)'
-      ],
-      'Critical Disease': [
-        'Kidney Disease (වකුගඩු රෝග)',
-        'Tuberculosis (ක්ෂය රෝග)',
-        'Cancer (පිළිකා)',
-        'Liver Disease (අක්මා රෝග)',
-        'Major Surgery (බරපතල සැත්කම්)',
-        'ICU Treatment (දැඩි සත්කාර ඒකකයේ ප්‍රතිකාර)'
-      ],
-      'Member Death': [
-        'Member Death Benefit + 100% Capital Refund (Clause 9.6.4)'
-      ]
-    };
 
     function fmt(n) {
-      return 'Rs. ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const num = Number(n) || 0;
+      return 'Rs. ' + num.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    function showLoader(on) { document.getElementById('loader').classList.toggle('hidden', !on); }
+
+    function fmtNum(n) {
+      const num = Number(n) || 0;
+      return num.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showLoader(on, msg) {
+      const el = document.getElementById('loaderOverlay');
+      if (msg) document.getElementById('loaderText').textContent = msg;
+      el.classList.toggle('hidden', !on);
+    }
+
     function toast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3600);
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 4500);
     }
 
     function showLoginError(msg) {
-      const err = document.getElementById('loginErrorMsg');
-      err.textContent = msg;
-      err.classList.remove('hidden');
-    }
-
-    // --- WHATSAPP HELPERS ---
-    function normalizePhone(raw) {
-      let digits = String(raw || '').replace(/\D/g, '');
-      if (digits.startsWith('0') && digits.length === 10) {
-        digits = '94' + digits.slice(1);
-      } else if (digits.length === 9 && digits.startsWith('7')) {
-        digits = '94' + digits;
+      const box = document.getElementById('loginErrorBox');
+      if (!msg) {
+        box.classList.add('hidden');
+        return;
       }
-      return digits;
+      box.textContent = msg;
+      box.classList.remove('hidden');
     }
 
-    function getMemberPhone(memberId) {
-      if (APP_DATA && APP_DATA.members) {
-        const m = APP_DATA.members.find(x => String(x.Member_ID) === String(memberId));
-        if (m) {
-          const sheetPhone = m.Phone || m.WhatsApp || m.Mobile || m.Contact || m.Phone_Number;
-          if (sheetPhone) return normalizePhone(sheetPhone);
-        }
-      }
-      try {
-        const saved = localStorage.getItem('wsms_phone_' + memberId);
-        if (saved) return normalizePhone(saved);
-      } catch (e) {}
-      return '';
-    }
-
-    function saveMemberPhoneLocal(memberId, phone) {
-      const norm = normalizePhone(phone);
-      if (norm && memberId) {
-        try { localStorage.setItem('wsms_phone_' + memberId, norm); } catch (e) {}
-      }
-      return norm;
-    }
-
-    function sendWhatsAppMessage({ memberId, memberName, date, reason, amount, phoneOverride }) {
-      let phone = normalizePhone(phoneOverride || getMemberPhone(memberId));
-      if (!phone || phone.length < 11) {
-        const entered = prompt(`${memberName} (${memberId}) ගේ WhatsApp දුරකථන අංකය ඇතුළත් කරන්න (උදා: 0712345678 හෝ 94712345678):`);
-        if (!entered) return;
-        phone = saveMemberPhoneLocal(memberId, entered);
-        if (!phone || phone.length < 11) {
-          return toast('වැරදි දුරකථන අංකයකි!');
-        }
-      } else {
-        saveMemberPhoneLocal(memberId, phone);
-      }
-
-      const formattedAmount = Number(amount || 0).toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
-      const msg =
-`ගුරු සුබ සාධක සංගමය — ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනය
-✅ ගෙවීම් ලදුපත / Payment Receipt
-
-📅 දිනය (Date): ${date}
-👤 සාමාජිකයා: ${memberName}
-📌 කාරණය: ${reason}
-💰 ගෙවූ මුදල: Rs. ${formattedAmount}
-
-
-ස්තූතියි! - භාණ්ඩාගාරික`;
-
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
-    }
-
-    function sendReceiptWhatsAppByEncoded(encodedObj) {
-      const r = JSON.parse(decodeURIComponent(encodedObj));
-      let reason = `${r.For_Month} මාසික ගෙවීම් (${r.Payment_Method})`;
-      if (Number(r.Loan_Installment) > 0) {
-        reason += ` + ණය වාරිකය (${fmt(r.Loan_Installment)})`;
-      }
-      sendWhatsAppMessage({
-        memberId: r.Member_ID,
-        memberName: r.Member_Name,
-        date: r.Receipt_Date,
-        reason: reason,
-        amount: r.Amount_Paid
-      });
-    }
-
-    function sendLoanWhatsAppByEncoded(encodedObj) {
-      const l = JSON.parse(decodeURIComponent(encodedObj));
-      sendWhatsAppMessage({
-        memberId: l.Member_ID,
-        memberName: l.Borrower_Name,
-        date: l.Loan_Date,
-        reason: `සුබසාධක ණය මුදල් නිකුත් කිරීම (${l.Loan_ID} - වාරික ${l.Installments})`,
-        amount: l.Principal
-      });
-    }
-
-    function sendClaimWhatsAppByEncoded(encodedObj) {
-      const c = JSON.parse(decodeURIComponent(encodedObj));
-      sendWhatsAppMessage({
-        memberId: c.Member_ID,
-        memberName: c.Member_Name,
-        date: c.Claim_Date,
-        reason: `සුබසාධක දීමනාව - ${c.Category} (${c.Occasion_Detail})`,
-        amount: c.Amount
-      });
-    }
-
-    // --- LOGIN TABS & HANDLERS ---
     function switchLoginRole(role) {
-      const mTab = document.getElementById('tabMember');
-      const aTab = document.getElementById('tabAdmin');
-      document.getElementById('loginErrorMsg').classList.add('hidden');
-
-      if (role === 'member') {
-        mTab.className = 'role-tab active-member';
-        aTab.className = 'role-tab';
-        document.getElementById('memberLoginForm').classList.remove('hidden');
-        document.getElementById('adminLoginForm').classList.add('hidden');
-      } else {
-        aTab.className = 'role-tab active-admin';
-        mTab.className = 'role-tab';
-        document.getElementById('adminLoginForm').classList.remove('hidden');
-        document.getElementById('memberLoginForm').classList.add('hidden');
-      }
+      showLoginError('');
+      const isMem = role === 'member';
+      document.getElementById('memberLoginForm').classList.toggle('hidden', !isMem);
+      document.getElementById('adminLoginForm').classList.toggle('hidden', isMem);
+      document.getElementById('tabRoleMember').className = isMem
+        ? 'py-3.5 text-sm font-bold text-teal-800 border-b-2 border-teal-700 bg-white'
+        : 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-800';
+      document.getElementById('tabRoleAdmin').className = !isMem
+        ? 'py-3.5 text-sm font-bold text-slate-900 border-b-2 border-slate-900 bg-white'
+        : 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-800';
     }
 
+    // =========================================================================
+    // MEMBER PORTAL LOGIC
+    // =========================================================================
     async function loginMember() {
-      const mid = document.getElementById('memberIdInput').value.trim();
-      const pin = document.getElementById('memberPinInput').value.trim();
-      document.getElementById('loginErrorMsg').classList.add('hidden');
-      if (!mid || !pin) return showLoginError('සාමාජික අංකය සහ PIN අංකය ඇතුළත් කරන්න.');
-
-      showLoader(true);
+      showLoginError('');
+      const mid = document.getElementById('loginMemberId').value.trim();
+      const pin = document.getElementById('loginMemberPin').value.trim();
+      showLoader(true, 'සාමාජික ගිණුම පරීක්ෂා කරමින්...');
       try {
-        const res = await callServer('memberPortalLogin', mid, pin);
+        MP_DATA = await callServer('memberPortalLogin', mid, pin);
         showLoader(false);
-        MP_DATA = res;
-        document.getElementById('loginOverlay').classList.add('hidden');
-        document.getElementById('memberShell').classList.remove('hidden');
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('memberPortalView').classList.remove('hidden');
         renderMemberPortal();
       } catch (err) {
         showLoader(false);
-        showLoginError(err.message || 'සාමාජික අංකය හෝ PIN අංකය වැරදියි.');
+        showLoginError(err.message);
       }
     }
 
-    async function loginAdmin() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      document.getElementById('loginErrorMsg').classList.add('hidden');
-      if (!pin) return showLoginError('කරුණාකර Treasurer / Admin PIN අංකය ඇතුළත් කරන්න.');
+    function renderMemberPortal() {
+      const m = MP_DATA.member;
+      const s = MP_DATA.settings;
+      document.getElementById('mpHeaderName').textContent = `${m.Sinhala_Name || m.Name} (${m.Member_ID})`;
+      document.getElementById('mpCapital').textContent = fmt(m.Accumulated_Capital);
+      document.getElementById('mpServiceYears').textContent = `සේවා කාලය: වසර ${m.Years_of_Service} (${m.Status})`;
 
-      showLoader(true);
+      const balEl = document.getElementById('mpBalance');
+      balEl.textContent = fmt(m.Running_Balance);
+      balEl.className = 'text-lg md:text-xl font-extrabold mt-1 ' + (m.Running_Balance < 0 ? 'text-rose-600' : 'text-emerald-700');
+      document.getElementById('mpBalanceStatus').textContent = m.Running_Balance < 0
+        ? `හිඟ මුදලකි (Arrears: ${m.Arrears_Months} mos)`
+        : 'හිඟ මුදල් නොමැත';
+
+      const ln = m.Active_Loan;
+      document.getElementById('mpLoanRem').textContent = ln ? fmt(ln.Remaining_Balance) : 'Rs. 0.00';
+      document.getElementById('mpLoanInst').textContent = ln ? `මාසික වාරිකය: ${fmt(ln.Monthly_Installment)}` : 'ක්‍රියාකාරී ණය නොමැත';
+      document.getElementById('mpGratuity').textContent = fmt(m.Est_Retirement_Gratuity);
+
+      const loanCard = document.getElementById('mpLoanCard');
+      if (ln) {
+        loanCard.classList.remove('hidden');
+        document.getElementById('mpLoanTitle').textContent = `${ln.Loan_ID} — මුල් ණය: ${fmt(ln.Principal)} (අවසන් දිනය: ${ln.End_Date})`;
+        document.getElementById('mpLoanProgressLabel').textContent = `${ln.Installments_Paid} / ${ln.Installments} වාරික ගෙවා ඇත`;
+        const pct = Math.min(100, Math.round((ln.Installments_Paid / ln.Installments) * 100));
+        document.getElementById('mpLoanProgressBar').style.width = pct + '%';
+      } else {
+        loanCard.classList.add('hidden');
+      }
+
+      document.getElementById('mpBankName').textContent = s.BANK_NAME || 'Society Bank Account';
+      document.getElementById('mpBankAccNo').textContent = s.BANK_ACCOUNT_NO || '-';
+      document.getElementById('mpBankAccName').textContent = s.BANK_ACCOUNT_NAME || s.SOCIETY_NAME;
+
+      const memFee = Number(s.MEMBERSHIP_FEE) || 400;
+      const stuFee = Number(s.STUDENT_WELFARE_FEE) || 100;
+      const docFee = Number(s.DOCUMENT_FEE) || 50;
+      const lnInst = ln ? Number(ln.Monthly_Installment) : 0;
+      const totalDue = Math.max(0, Math.round((memFee + stuFee + docFee + lnInst - m.Running_Balance) * 100) / 100);
+
+      document.getElementById('mpSlipMonth').value = new Date().toISOString().slice(0, 7);
+      document.getElementById('mpSlipAmount').value = totalDue;
+      document.getElementById('mpDueBreakdown').textContent =
+        `සාමාජික: ${memFee} + ශිෂ්‍ය: ${stuFee} + ලිපි: ${docFee}` +
+        (lnInst > 0 ? ` + ණය වාරිකය: ${lnInst}` : '') +
+        (m.Running_Balance !== 0 ? ` - පෙර ශේෂය: (${m.Running_Balance})` : '');
+
+      // Receipts Table
+      const rBody = document.getElementById('mpReceiptsBody');
+      rBody.innerHTML = MP_DATA.receipts.length ? MP_DATA.receipts.map(r => `
+        <tr>
+          <td class="p-2 font-semibold">${r.For_Month}</td>
+          <td class="p-2 font-bold">${fmt(r.Amount_Paid)}</td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.Status === 'Verified' ? 'bg-emerald-100 text-emerald-800' : r.Status === 'Pending' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">${r.Status}</span></td>
+          <td class="p-2">${r.Slip_URL && r.Slip_URL.startsWith('http') ? `<a href="${r.Slip_URL}" target="_blank" class="text-teal-700 underline font-semibold">View</a>` : '-'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" class="p-3 text-center text-slate-400">ගෙවීම් වාර්තා නොමැත.</td></tr>';
+
+      // Claims Table
+      const cBody = document.getElementById('mpClaimsBody');
+      cBody.innerHTML = MP_DATA.claims.length ? MP_DATA.claims.map(c => `
+        <tr>
+          <td class="p-2">${c.Claim_Date || '-'}</td>
+          <td class="p-2 font-medium">${c.Occasion_Detail}</td>
+          <td class="p-2 font-bold text-purple-800">${fmt(c.Amount)}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="3" class="p-3 text-center text-slate-400">සුබසාධන දීමනා ලබාගෙන නොමැත.</td></tr>';
+    }
+
+    function openChangePinModal() {
+      openModal(`
+        <h3 class="text-base font-bold text-slate-900 mb-3">මුරපදය වෙනස් කරන්න (Change PIN)</h3>
+        <form onsubmit="event.preventDefault(); submitChangePin();" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">වත්මන් PIN (Current PIN)</label>
+            <input id="cpOld" type="password" inputmode="numeric" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">නව PIN (New 4-6 Digit PIN)</label>
+            <input id="cpNew" type="password" inputmode="numeric" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-semibold">අවලංගු කරන්න</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white font-bold">සුරකින්න</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function submitChangePin() {
+      const oldP = document.getElementById('cpOld').value.trim();
+      const newP = document.getElementById('cpNew').value.trim();
+      showLoader(true, 'PIN යාවත්කාලීන කරමින්...');
+      try {
+        await callServer('changeMemberPin', MP_DATA.member.Member_ID, oldP, newP);
+        showLoader(false);
+        closeModal();
+        toast('ඔබගේ PIN අංකය සාර්ථකව වෙනස් කරන ලදී!');
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
+    }
+
+    function submitMemberOnlineSlip() {
+      const m = MP_DATA.member;
+      const s = MP_DATA.settings;
+      const ln = m.Active_Loan;
+      const fileInput = document.getElementById('mpSlipFile');
+      if (!fileInput.files || !fileInput.files[0]) {
+        return toast('කරුණාකර Bank Slip ඡායාරූපය හෝ PDF ගොනුව තෝරන්න.');
+      }
+
+      const payload = {
+        Member_ID: m.Member_ID,
+        Receipt_Date: new Date().toISOString().slice(0, 10),
+        For_Month: document.getElementById('mpSlipMonth').value,
+        Prev_Balance: m.Running_Balance,
+        Membership_Fee: Number(s.MEMBERSHIP_FEE) || 400,
+        Student_Welfare: Number(s.STUDENT_WELFARE_FEE) || 100,
+        Document_Fee: Number(s.DOCUMENT_FEE) || 50,
+        Loan_Installment: ln ? Number(ln.Monthly_Installment) : 0,
+        Other_Fee: 0,
+        Amount_Paid: document.getElementById('mpSlipAmount').value,
+        Payment_Method: 'Online Transfer',
+        Reference_No: document.getElementById('mpSlipRef').value.trim(),
+        Status: 'Pending'
+      };
+
+      const reader = new FileReader();
+      reader.onload = async e => {
+        payload.Slip_Base64 = e.target.result;
+        payload.Slip_FileName = fileInput.files[0].name;
+        showLoader(true, 'Bank Slip පත Google Drive වෙත Upload කරමින්...');
+        try {
+          const res = await callServer('saveReceipt', payload);
+          MP_DATA = await callServer('memberPortalLogin', m.Member_ID, document.getElementById('loginMemberPin').value.trim());
+          showLoader(false);
+          renderMemberPortal();
+          toast(`සාර්ථකයි! Slip පත Google Drive වෙත සුරැකිණි (${res.receiptId}). භාණ්ඩාගාරික අනුමැතියෙන් පසු ගිණුමට බැර වේ.`);
+        } catch (err) {
+          showLoader(false);
+          toast(err.message);
+        }
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+    // =========================================================================
+    // ADMIN / TREASURER PORTAL LOGIC
+    // =========================================================================
+    async function loginAdmin() {
+      showLoginError('');
+      const pin = document.getElementById('loginAdminPin').value.trim();
+      showLoader(true, 'පරිපාලක මුරපදය පරීක්ෂා කරමින්...');
       try {
         const ok = await callServer('verifyAdminPin', pin);
         if (!ok) {
           showLoader(false);
-          return showLoginError('ඇතුළත් කළ Treasurer PIN අංකය වැරදියි!');
+          return showLoginError('භාණ්ඩාගාරික මුරපදය (Admin PIN) වැරදිය.');
         }
-        document.getElementById('loginOverlay').classList.add('hidden');
-        document.getElementById('adminShell').classList.remove('hidden');
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('adminPortalView').classList.remove('hidden');
         await loadAdminData();
       } catch (err) {
         showLoader(false);
@@ -1284,53 +1234,82 @@
     }
 
     function logout() {
-      location.reload();
+      APP_DATA = null;
+      MP_DATA = null;
+      document.getElementById('memberPortalView').classList.add('hidden');
+      document.getElementById('adminPortalView').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
     }
 
     function navTo(view) {
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
-      ['dashboard', 'receipts', 'loans', 'claims', 'members', 'cashbank', 'statement'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      document.querySelectorAll('.admin-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view);
+        if (btn.dataset.nav !== view) {
+          btn.classList.add('text-slate-700');
+        } else {
+          btn.classList.remove('text-slate-700');
+        }
       });
+      document.querySelectorAll('[data-mnav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mnav === view);
+      });
+      if (view === 'reports') generateReport(CURRENT_REPORT);
     }
 
     async function loadAdminData() {
-      showLoader(true);
+      showLoader(true, 'Google Sheet දත්ත ලබාගනිමින්...');
       try {
-        const data = await callServer('getInitialData');
+        APP_DATA = await callServer('getInitialData');
         showLoader(false);
-        APP_DATA = data;
         populateDropdowns();
         renderDashboard();
         renderReceiptsTable();
         renderLoansTable();
         renderClaimsTable();
-        renderMembersTable();
         renderLedgerTable();
-        renderStatementTable();
+        renderMembersTable();
+        renderSettingsAndAudit();
       } catch (err) {
         showLoader(false);
-        toast(err.message);
+        toast('Error: ' + err.message);
       }
     }
 
     function populateDropdowns() {
-      const today = new Date().toISOString().slice(0, 10);
-      const month = today.slice(0, 7);
-      ['rcpDate', 'lnDate', 'clmDate', 'ledDate'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && !el.value) el.value = today;
-      });
-      if (!document.getElementById('rcpMonth').value) document.getElementById('rcpMonth').value = month;
+      const activeMembers = APP_DATA.members.filter(m => m.Status === 'Active');
+      const memOptions = activeMembers.map(m =>
+        `<option value="${m.Member_ID}">${m.Member_ID} - ${m.Sinhala_Name || m.Name}</option>`
+      ).join('');
 
-      const opts = APP_DATA.members.map(m => `<option value="${m.Member_ID}">${m.Member_ID} - ${m.Name} ${m.Sinhala_Name ? '('+m.Sinhala_Name+')' : ''}</option>`).join('');
-      ['rcpMember', 'lnMember', 'clmMember'].forEach(id => {
-        document.getElementById(id).innerHTML = opts;
+      ['recMemberSelect', 'loanMemberSelect', 'claimMemberSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = memOptions;
       });
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const monthStr = todayStr.slice(0, 7);
+      document.getElementById('recDate').value = todayStr;
+      document.getElementById('recMonth').value = monthStr;
+      document.getElementById('loanDate').value = todayStr;
+      document.getElementById('claimDate').value = todayStr;
+      document.getElementById('ledDate').value = todayStr;
+
+      // Populate Welfare Events from Welfare_Event_Types tab
+      const evSelect = document.getElementById('claimEventSelect');
+      if (evSelect && APP_DATA.welfareEvents) {
+        evSelect.innerHTML = APP_DATA.welfareEvents
+          .filter(e => String(e.Is_Active).toLowerCase() === 'yes')
+          .map(e => `<option value="${e.Event_Code}">[${e.Category_Group}] ${e.Event_Name_SI || e.Event_Name_EN} (Rs. ${fmtNum(e.Default_Amount)})</option>`)
+          .join('');
+      }
+
       onReceiptMemberChange();
       onLoanMemberChange();
-      onClaimMemberChange();
-      onClaimCategoryChange();
+      onClaimSelectionChange();
     }
 
     function renderDashboard() {
@@ -1338,123 +1317,53 @@
       document.getElementById('kpiCash').textContent = fmt(k.cashInHand);
       document.getElementById('kpiBank').textContent = fmt(k.bankAccount);
       document.getElementById('kpiTotalFunds').textContent = fmt(k.totalFunds);
-      document.getElementById('kpiLoansRec').textContent = fmt(k.activeLoansReceivable);
-      document.getElementById('kpiLoansCount').textContent = `${k.activeLoansCount} Ongoing Loans • ${k.activeMembersCount} Active Members`;
+      document.getElementById('kpiLoanRec').textContent = fmt(k.activeLoansReceivable);
+      document.getElementById('kpiLoanCnt').textContent = `ක්‍රියාකාරී ණය: ${k.activeLoansCount}`;
 
-      let alertHtml = '';
-      if (APP_DATA.pendingSlips.length > 0) {
-        alertHtml += `<div style="margin-bottom:10px; color:#fbbf24;"><b>🔔 ${APP_DATA.pendingSlips.length} Pending Online Slip(s):</b> `;
-        alertHtml += APP_DATA.pendingSlips.map(s => `${s.Member_Name} (${fmt(s.Amount_Paid)})`).join(', ') + `</div>`;
+      const pCount = APP_DATA.pendingSlips.length;
+      document.getElementById('dashPendingCount').textContent = `${pCount} Pending`;
+      const badge = document.getElementById('sidePendingBadge');
+      badge.textContent = pCount;
+      badge.classList.toggle('hidden', pCount === 0);
+
+      const pList = document.getElementById('pendingSlipsList');
+      if (!pCount) {
+        pList.innerHTML = '<p class="text-xs text-slate-400 py-3 text-center">විමර්ශනයට ඇති Online Bank Slips නොමැත.</p>';
       } else {
-        alertHtml += `<div style="margin-bottom:10px; color:#34d399;">✅ No pending online payment slips.</div>`;
+        pList.innerHTML = APP_DATA.pendingSlips.map(r => `
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="text-xs">
+              <p class="font-bold text-slate-900">${r.Member_Name} (${r.Member_ID}) — <span class="text-teal-800">${fmt(r.Amount_Paid)}</span></p>
+              <p class="text-slate-600 mt-0.5">මාසය: <b>${r.For_Month}</b> | Ref: <b>${r.Reference_No}</b> | දිනය: ${r.Receipt_Date}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${r.Slip_URL && r.Slip_URL.startsWith('http') ? `<a href="${r.Slip_URL}" target="_blank" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-blue-700 hover:bg-blue-50">📄 View Slip</a>` : ''}
+              <button onclick="verifySlipAction('${r.Receipt_ID}', 'Approve')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">✓ Approve</button>
+              <button onclick="verifySlipAction('${r.Receipt_ID}', 'Reject')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">✕ Reject</button>
+            </div>
+          </div>
+        `).join('');
       }
-      if (APP_DATA.arrearsAlertMembers.length > 0) {
-        alertHtml += `<div style="color:#f87171;"><b>🚨 3+ Months Arrears Alert (${APP_DATA.arrearsAlertMembers.length} Members):</b><br/>`;
-        alertHtml += APP_DATA.arrearsAlertMembers.map(m => `${m.Member_ID} ${m.Name} (${fmt(m.Running_Balance)})`).join(' • ') + `</div>`;
+
+      const arrList = document.getElementById('arrearsAlertList');
+      if (!APP_DATA.arrearsAlertMembers.length) {
+        arrList.innerHTML = '<p class="text-emerald-700 font-medium">මාස 3කට වඩා හිඟ ඇති සාමාජිකයින් නොමැත.</p>';
       } else {
-        alertHtml += `<div style="color:#34d399;">✅ All members within 3-month payment compliance.</div>`;
-      }
-      document.getElementById('dashAlertsArea').innerHTML = alertHtml;
-
-      const recent = APP_DATA.ledger.slice(-12).reverse();
-      document.getElementById('dashRecentTxns').innerHTML = recent.map(r => `
-        <tr>
-          <td>${r.Date}</td>
-          <td><span class="badge ${r.Account==='Cash in Hand'?'badge-green':'badge-blue'}">${r.Account}</span></td>
-          <td>${r.Category}</td>
-          <td>${r.Description}</td>
-          <td class="num" style="color:#34d399;">${r.Credit > 0 ? fmt(r.Credit) : '-'}</td>
-          <td class="num" style="color:#f87171;">${r.Debit > 0 ? fmt(r.Debit) : '-'}</td>
-        </tr>
-      `).join('');
-    }
-
-    // --- RECEIPTS ---
-    function onReceiptMemberChange() {
-      const mid = document.getElementById('rcpMember').value;
-      const m = APP_DATA.members.find(x => x.Member_ID === mid);
-      if (!m) return;
-      document.getElementById('rcpPrevBal').value = m.Running_Balance;
-      document.getElementById('rcpLoanInst').value = m.Active_Loan ? m.Active_Loan.Monthly_Installment : 0;
-      document.getElementById('rcpPhone').value = getMemberPhone(mid);
-      recalcReceipt();
-    }
-
-    function recalcReceipt() {
-      const prev = parseFloat(document.getElementById('rcpPrevBal').value) || 0;
-      const mem = parseFloat(document.getElementById('rcpMemFee').value) || 0;
-      const stu = parseFloat(document.getElementById('rcpStuFee').value) || 0;
-      const doc = parseFloat(document.getElementById('rcpDocFee').value) || 0;
-      const ln = parseFloat(document.getElementById('rcpLoanInst').value) || 0;
-      const oth = parseFloat(document.getElementById('rcpOtherFee').value) || 0;
-      const totalDue = Math.round((mem + stu + doc + ln + oth - prev) * 100) / 100;
-      document.getElementById('rcpTotalDue').value = totalDue.toFixed(2);
-      const paid = parseFloat(document.getElementById('rcpPaid').value) || 0;
-      document.getElementById('rcpNewBal').value = (paid - totalDue).toFixed(2);
-    }
-
-    function submitReceipt() {
-      const fileInput = document.getElementById('rcpSlipFile');
-      const mid = document.getElementById('rcpMember').value;
-      const phoneVal = document.getElementById('rcpPhone').value.trim();
-      if (phoneVal) saveMemberPhoneLocal(mid, phoneVal);
-
-      const payload = {
-        Member_ID: mid,
-        Receipt_Date: document.getElementById('rcpDate').value,
-        For_Month: document.getElementById('rcpMonth').value,
-        Prev_Balance: document.getElementById('rcpPrevBal').value,
-        Membership_Fee: document.getElementById('rcpMemFee').value,
-        Student_Welfare: document.getElementById('rcpStuFee').value,
-        Document_Fee: document.getElementById('rcpDocFee').value,
-        Loan_Installment: document.getElementById('rcpLoanInst').value,
-        Other_Fee: document.getElementById('rcpOtherFee').value,
-        Amount_Paid: document.getElementById('rcpPaid').value,
-        Payment_Method: document.getElementById('rcpMethod').value,
-        Reference_No: document.getElementById('rcpRef').value,
-        Status: 'Verified'
-      };
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = e => {
-          payload.Slip_Base64 = e.target.result;
-          payload.Slip_FileName = fileInput.files[0].name;
-          sendReceiptToServer(payload, phoneVal);
-        };
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        sendReceiptToServer(payload, phoneVal);
+        arrList.innerHTML = APP_DATA.arrearsAlertMembers.map(m => `
+          <div class="flex items-center justify-between p-2 rounded-lg bg-rose-50 border border-rose-100">
+            <span class="font-semibold text-slate-800">${m.Sinhala_Name || m.Name} (${m.Member_ID})</span>
+            <span class="font-bold text-rose-700">${fmt(m.Running_Balance)} (${m.Arrears_Months} mos)</span>
+          </div>
+        `).join('');
       }
     }
 
-    async function sendReceiptToServer(payload, phoneVal) {
-      const shouldSendWa = document.getElementById('rcpSendWa').checked;
-      const memberObj = APP_DATA.members.find(x => x.Member_ID === payload.Member_ID);
-      const memberName = memberObj ? (memberObj.Sinhala_Name || memberObj.Name) : payload.Member_ID;
-
-      showLoader(true);
+    async function verifySlipAction(receiptId, action) {
+      if (!confirm(`මෙම රිසිට්පත (${receiptId}) ${action} කිරීමට ඔබට විශ්වාසද?`)) return;
+      showLoader(true, 'රිසිට්පත යාවත්කාලීන කරමින්...');
       try {
-        const res = await callServer('saveReceipt', payload);
-        showLoader(false);
-        toast('Receipt Saved & Verified: ' + res.receiptId);
-
-        if (shouldSendWa) {
-          let reason = `${payload.For_Month} මාසික සාමාජික ගාස්තු (${payload.Payment_Method})`;
-          if (Number(payload.Loan_Installment) > 0) {
-            reason += ` + ණය වාරිකය (${fmt(payload.Loan_Installment)})`;
-          }
-          sendWhatsAppMessage({
-            memberId: payload.Member_ID,
-            memberName: memberName,
-            date: payload.Receipt_Date,
-            reason: reason,
-            amount: payload.Amount_Paid,
-            phoneOverride: phoneVal
-          });
-        }
-
-        document.getElementById('rcpPaid').value = '';
-        document.getElementById('rcpSlipFile').value = '';
+        await callServer('verifyPendingReceipt', receiptId, action);
+        toast(`Receipt ${receiptId} ${action}d successfully!`);
         await loadAdminData();
       } catch (err) {
         showLoader(false);
@@ -1462,24 +1371,57 @@
       }
     }
 
-    async function verifySlipAction(receiptId, action) {
-      const r = APP_DATA.receipts.find(x => x.Receipt_ID === receiptId);
-      showLoader(true);
+    // Receipts Module
+    function onReceiptMemberChange() {
+      const mid = document.getElementById('recMemberSelect').value;
+      const m = APP_DATA.members.find(x => x.Member_ID === mid);
+      const s = APP_DATA.settings;
+      if (!m) return;
+      document.getElementById('recPrevBal').value = m.Running_Balance;
+      document.getElementById('recMemFee').value = Number(s.MEMBERSHIP_FEE) || 400;
+      document.getElementById('recStuFee').value = Number(s.STUDENT_WELFARE_FEE) || 100;
+      document.getElementById('recDocFee').value = Number(s.DOCUMENT_FEE) || 50;
+      document.getElementById('recLoanInst').value = m.Active_Loan ? m.Active_Loan.Monthly_Installment : 0;
+      document.getElementById('recOtherFee').value = 0;
+      recalcReceipt();
+    }
+
+    function recalcReceipt() {
+      const prev = parseFloat(document.getElementById('recPrevBal').value) || 0;
+      const mem = parseFloat(document.getElementById('recMemFee').value) || 0;
+      const stu = parseFloat(document.getElementById('recStuFee').value) || 0;
+      const doc = parseFloat(document.getElementById('recDocFee').value) || 0;
+      const ln = parseFloat(document.getElementById('recLoanInst').value) || 0;
+      const oth = parseFloat(document.getElementById('recOtherFee').value) || 0;
+      const due = Math.round((mem + stu + doc + ln + oth - prev) * 100) / 100;
+      document.getElementById('recTotalDue').value = due;
+      if (!document.getElementById('recAmountPaid').dataset.edited) {
+        document.getElementById('recAmountPaid').value = Math.max(0, due);
+      }
+      const paid = parseFloat(document.getElementById('recAmountPaid').value) || 0;
+      document.getElementById('recNewBal').value = Math.round((paid - due) * 100) / 100;
+    }
+
+    async function submitReceipt() {
+      const payload = {
+        Member_ID: document.getElementById('recMemberSelect').value,
+        Receipt_Date: document.getElementById('recDate').value,
+        For_Month: document.getElementById('recMonth').value,
+        Prev_Balance: document.getElementById('recPrevBal').value,
+        Membership_Fee: document.getElementById('recMemFee').value,
+        Student_Welfare: document.getElementById('recStuFee').value,
+        Document_Fee: document.getElementById('recDocFee').value,
+        Loan_Installment: document.getElementById('recLoanInst').value,
+        Other_Fee: document.getElementById('recOtherFee').value,
+        Amount_Paid: document.getElementById('recAmountPaid').value,
+        Payment_Method: document.getElementById('recMethod').value,
+        Reference_No: document.getElementById('recRef').value,
+        Status: 'Verified'
+      };
+      showLoader(true, 'ලදුපත සුරකිමින්...');
       try {
-        const res = await callServer('verifyPendingReceipt', receiptId, action);
-        showLoader(false);
-        toast(`Receipt ${receiptId} marked as ${res.status}`);
-        if (action === 'Approve' && r) {
-          if (confirm('අනුමත කරන ලද ගෙවීම් ලදුපත WhatsApp මගින් සාමාජිකයාට යවන්නද?')) {
-            sendWhatsAppMessage({
-              memberId: r.Member_ID,
-              memberName: r.Member_Name,
-              date: r.Receipt_Date,
-              reason: `${r.For_Month} මාසික ගෙවීම් (Online Transfer අනුමතයි)`,
-              amount: r.Amount_Paid
-            });
-          }
-        }
+        const res = await callServer('saveReceipt', payload);
+        toast(`ලදුපත සාර්ථකව සුරකින ලදී (${res.receiptId})`);
         await loadAdminData();
       } catch (err) {
         showLoader(false);
@@ -1488,102 +1430,69 @@
     }
 
     function renderReceiptsTable() {
-      const f = document.getElementById('rcpStatusFilter').value;
-      const q = document.getElementById('rcpSearch').value.toLowerCase();
-      const rows = APP_DATA.receipts.filter(r => {
-        if (f !== 'ALL' && r.Status !== f) return false;
-        if (q && !(r.Member_Name.toLowerCase().includes(q) || r.Member_ID.toLowerCase().includes(q))) return false;
-        return true;
-      });
-      document.getElementById('receiptsTbody').innerHTML = rows.map(r => {
-        const enc = encodeURIComponent(JSON.stringify(r));
-        return `
+      const q = (document.getElementById('recSearchInput').value || '').toLowerCase();
+      const rows = APP_DATA.receipts.filter(r =>
+        r.Member_Name.toLowerCase().includes(q) ||
+        r.Member_ID.toLowerCase().includes(q) ||
+        r.Receipt_ID.toLowerCase().includes(q)
+      ).slice(0, 60);
+
+      document.getElementById('receiptsTableBody').innerHTML = rows.map(r => `
         <tr>
-          <td>${r.Receipt_ID}</td>
-          <td>${r.Receipt_Date}</td>
-          <td><b>${r.Member_ID}</b><br/><span style="color:var(--text-secondary)">${r.Member_Name}</span></td>
-          <td>${r.For_Month}</td>
-          <td class="num">${fmt(r.Total_Due)}</td>
-          <td class="num" style="color:#34d399;">${fmt(r.Amount_Paid)}</td>
-          <td class="num" style="color:${r.New_Balance < 0 ? '#f87171' : '#34d399'};">${fmt(r.New_Balance)}</td>
-          <td>${r.Payment_Method} ${r.Slip_URL ? `<br/><a href="${r.Slip_URL}" target="_blank" style="color:#60a5fa;">View Slip</a>` : ''}</td>
-          <td><span class="badge ${r.Status==='Verified'?'badge-green':(r.Status==='Pending'?'badge-amber':'badge-red')}">${r.Status}</span></td>
-          <td style="white-space:nowrap;">
-            ${r.Status === 'Pending' ? `<button class="btn btn-primary btn-sm" onclick="verifySlipAction('${r.Receipt_ID}','Approve')">Verify</button>` : ''}
-            <button class="btn btn-whatsapp btn-sm" title="Send WhatsApp Receipt" onclick="sendReceiptWhatsAppByEncoded('${enc}')">💬</button>
-            <button class="btn btn-secondary btn-sm" title="Print Receipt" onclick="printSingleReceiptByEncoded('${enc}')">🖨️</button>
-          </td>
-        </tr>`;
-      }).join('');
+          <td class="p-2.5 font-mono font-semibold">${r.Receipt_ID}</td>
+          <td class="p-2.5">${r.Receipt_Date}</td>
+          <td class="p-2.5 font-semibold">${r.Member_Name} <span class="text-slate-400">(${r.Member_ID})</span></td>
+          <td class="p-2.5">${r.For_Month}</td>
+          <td class="p-2.5 text-right font-bold text-teal-800">${fmtNum(r.Amount_Paid)}</td>
+          <td class="p-2.5 text-right font-semibold ${r.New_Balance < 0 ? 'text-rose-600' : 'text-slate-700'}">${fmtNum(r.New_Balance)}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.Status === 'Verified' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.Status}</span></td>
+          <td class="p-2.5">${r.Slip_URL && r.Slip_URL.startsWith('http') ? `<a href="${r.Slip_URL}" target="_blank" class="text-blue-600 underline">Slip</a>` : '-'}</td>
+        </tr>
+      `).join('');
     }
 
-    // --- LOANS ---
+    // Loans Module
     function onLoanMemberChange() {
-      const mid = document.getElementById('lnMember').value;
+      const mid = document.getElementById('loanMemberSelect').value;
       const m = APP_DATA.members.find(x => x.Member_ID === mid);
+      const banner = document.getElementById('loanEligibilityBanner');
       if (!m) return;
-      const hasOngoing = m.Active_Loan && m.Active_Loan.Remaining_Balance > 0;
-      const capOk = m.Accumulated_Capital > 6000;
-      const maxAllowed = capOk ? 20000 : Math.min(2500, m.Accumulated_Capital * 0.5);
-      document.getElementById('lnEligibilityBox').innerHTML = `
-        <b>Accumulated Capital:</b> ${fmt(m.Accumulated_Capital)} (${capOk ? '<span style="color:#34d399;">Eligible up to Rs. 20,000</span>' : '<span style="color:#fbbf24;">Clause 10.5 Limit: ' + fmt(maxAllowed) + '</span>'})<br/>
-        <b>Active Loan Status:</b> ${hasOngoing ? '<span style="color:#f87171;">Blocked - Ongoing Loan (' + fmt(m.Active_Loan.Remaining_Balance) + ')</span>' : '<span style="color:#34d399;">Clear (No Active Loan)</span>'}
-      `;
-      document.getElementById('lnPrincipal').value = maxAllowed;
+      banner.classList.remove('hidden');
+      if (m.Active_Loan && m.Active_Loan.Remaining_Balance > 0) {
+        banner.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+        banner.textContent = `⚠️ ව්‍යවස්ථාව 10.10: මෙම සාමාජිකයාට දැනටමත් ඉතිරි ණයක් (${fmt(m.Active_Loan.Remaining_Balance)}) පවතී.`;
+      } else if (m.Accumulated_Capital > 6000) {
+        banner.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        banner.textContent = `✓ සුදුසුකම් සපුරා ඇත: සමුච්චිත ප්‍රාග්ධනය ${fmt(m.Accumulated_Capital)} (> Rs. 6,000) — උපරිම ණය සීමාව Rs. 20,000.00`;
+      } else {
+        const maxLow = Math.min(2500, m.Accumulated_Capital * 0.5);
+        banner.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800';
+        banner.textContent = `ℹ️ ව්‍යවස්ථාව 10.5: ප්‍රාග්ධනය ${fmt(m.Accumulated_Capital)} (<= Rs. 6,000) බැවින් උපරිම ණය සීමාව ${fmt(maxLow)} කි.`;
+      }
       recalcLoan();
     }
 
     function recalcLoan() {
-      const p = parseFloat(document.getElementById('lnPrincipal').value) || 0;
-      const r = parseFloat(document.getElementById('lnRate').value) || 8;
-      const n = parseInt(document.getElementById('lnInstallments').value, 10) || 12;
-      const tot = Math.round((p + p * (r / 100) * (n / 12)) * 100) / 100;
-      const m = Math.round((tot / n) * 100) / 100;
-      document.getElementById('lnTotalPayable').value = tot.toFixed(2);
-      document.getElementById('lnMonthly').value = m.toFixed(2);
+      const p = parseFloat(document.getElementById('loanPrincipal').value) || 0;
+      const inst = parseInt(document.getElementById('loanInstallments').value, 10) || 12;
+      const rate = Number(APP_DATA.settings.LOAN_INTEREST_RATE) || 8;
+      const tot = Math.round((p + (p * (rate / 100) * (inst / 12))) * 100) / 100;
+      const monthly = Math.round((tot / inst) * 100) / 100;
+      document.getElementById('loanSummaryCalc').value = `මුළු: ${fmtNum(tot)} | වාරිකය: ${fmtNum(monthly)}`;
     }
 
     async function submitLoan() {
       const payload = {
-        Member_ID: document.getElementById('lnMember').value,
-        Loan_Date: document.getElementById('lnDate').value,
-        Principal: document.getElementById('lnPrincipal').value,
-        Installments: document.getElementById('lnInstallments').value,
-        Account: document.getElementById('lnAccount').value,
-        Reference: document.getElementById('lnRef').value
+        Member_ID: document.getElementById('loanMemberSelect').value,
+        Principal: document.getElementById('loanPrincipal').value,
+        Installments: document.getElementById('loanInstallments').value,
+        Loan_Date: document.getElementById('loanDate').value,
+        Account: document.getElementById('loanAccount').value
       };
-      const memberObj = APP_DATA.members.find(x => x.Member_ID === payload.Member_ID);
-      const memberName = memberObj ? (memberObj.Sinhala_Name || memberObj.Name) : payload.Member_ID;
-
-      showLoader(true);
+      showLoader(true, 'ණය නිකුත් කරමින්...');
       try {
         const res = await callServer('issueLoan', payload);
-        showLoader(false);
-        toast(`Loan Approved (${res.loanId}) • Monthly: ${fmt(res.monthlyInstallment)}`);
-        if (confirm('ණය මුදල් නිකුත් කිරීමේ WhatsApp පණිවිඩය සාමාජිකයාට යවන්නද?')) {
-          sendWhatsAppMessage({
-            memberId: payload.Member_ID,
-            memberName: memberName,
-            date: payload.Loan_Date,
-            reason: `සුබසාධක ණය මුදල් නිකුත් කිරීම (${res.loanId} - වාරික ${payload.Installments})`,
-            amount: payload.Principal
-          });
-        }
-        await loadAdminData();
-      } catch (err) {
-        showLoader(false);
-        toast(err.message);
-      }
-    }
-
-    async function settleLoanPrompt(loanId, remaining, monthly) {
-      const amt = prompt(`Enter payment amount for ${loanId}\n(Monthly: ${monthly} | Full Settlement: ${remaining})`, monthly);
-      if (!amt) return;
-      showLoader(true);
-      try {
-        const res = await callServer('recordLoanSettlement', { Loan_ID: loanId, Amount: amt });
-        showLoader(false);
-        toast(`Loan Updated • Remaining: ${fmt(res.remaining)} (${res.status})`);
+        toast(`ණය අනුමත කරන ලදී (${res.loanId}) - මාසික වාරිකය: ${fmt(res.monthlyInstallment)}`);
         await loadAdminData();
       } catch (err) {
         showLoader(false);
@@ -1592,79 +1501,68 @@
     }
 
     function renderLoansTable() {
-      const f = document.getElementById('lnFilter').value;
-      const rows = APP_DATA.loans.filter(l => f === 'ALL' || l.Status === f);
-      document.getElementById('loansTbody').innerHTML = rows.map(l => {
-        const enc = encodeURIComponent(JSON.stringify(l));
-        return `
+      document.getElementById('loansTableBody').innerHTML = APP_DATA.loans.map(l => `
         <tr>
-          <td>${l.Loan_ID}</td>
-          <td><b>${l.Member_ID}</b><br/><span style="color:var(--text-secondary)">${l.Borrower_Name}</span></td>
-          <td>${l.Loan_Date}</td>
-          <td class="num">${fmt(l.Principal)}</td>
-          <td class="num">${fmt(l.Total_Payable)}</td>
-          <td>${l.Installments_Paid} / ${l.Installments}</td>
-          <td class="num" style="color:#60a5fa;">${fmt(l.Monthly_Installment)}</td>
-          <td class="num" style="color:#fbbf24;">${fmt(l.Remaining_Balance)}</td>
-          <td><span class="badge ${l.Status==='ONGOING'?'badge-amber':'badge-green'}">${l.Status}</span></td>
-          <td style="white-space:nowrap;">
-            ${l.Status==='ONGOING' ? `<button class="btn btn-secondary btn-sm" onclick="settleLoanPrompt('${l.Loan_ID}', ${l.Remaining_Balance}, ${l.Monthly_Installment})">Pay</button>` : ''}
-            <button class="btn btn-whatsapp btn-sm" title="Send WhatsApp Notice" onclick="sendLoanWhatsAppByEncoded('${enc}')">💬</button>
-          </td>
-        </tr>`;
-      }).join('');
+          <td class="p-2.5 font-mono font-semibold">${l.Loan_ID}</td>
+          <td class="p-2.5 font-semibold">${l.Borrower_Name} <span class="text-slate-400">(${l.Member_ID})</span></td>
+          <td class="p-2.5 text-right">${fmtNum(l.Principal)}</td>
+          <td class="p-2.5 text-center">${l.Installments_Paid}/${l.Installments}</td>
+          <td class="p-2.5 text-right">${fmtNum(l.Monthly_Installment)}</td>
+          <td class="p-2.5 text-right font-bold ${l.Remaining_Balance > 0 ? 'text-amber-700' : 'text-emerald-700'}">${fmtNum(l.Remaining_Balance)}</td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${l.Status === 'ONGOING' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'}">${l.Status}</span></td>
+          <td class="p-2.5">${l.Status === 'ONGOING' ? `<button onclick="settleLoanPrompt('${l.Loan_ID}', ${l.Remaining_Balance}, ${l.Monthly_Installment})" class="px-2.5 py-1 rounded bg-slate-800 text-white text-[11px] font-semibold">ගෙවීමක්</button>` : '-'}</td>
+        </tr>
+      `).join('');
     }
 
-    // --- CLAIMS ---
-    function onClaimMemberChange() {
-      const mid = document.getElementById('clmMember').value;
-      const m = APP_DATA.members.find(x => x.Member_ID === mid);
-      if (!m) return;
-      document.getElementById('clmLimitBox').innerHTML = `
-        <b>Ceremony Claims (Clause 9.3):</b> ${m.Ceremony_Used} / 5 used ${m.Housewarming_Used ? '(Housewarming Claimed)' : ''}<br/>
-        <b>Funeral Claims (Clause 9.4):</b> ${m.Funeral_Used} / 5 used • <b>Critical Disease:</b> ${m.Disease_Used}
-      `;
-      onClaimCategoryChange();
+    async function settleLoanPrompt(loanId, remaining, monthly) {
+      const amtStr = prompt(`ණය අංකය: ${loanId}\nඉතිරි ශේෂය: Rs. ${remaining}\nගෙවන මුදල ඇතුළත් කරන්න (වාරිකය: ${monthly} හෝ සම්පූර්ණ ශේෂය: ${remaining}):`, monthly);
+      if (!amtStr) return;
+      showLoader(true, 'ණය ගෙවීම සටහන් කරමින්...');
+      try {
+        await callServer('recordLoanSettlement', { Loan_ID: loanId, Amount: parseFloat(amtStr), Account: 'Cash in Hand' });
+        toast('ණය ගෙවීම සාර්ථකව සටහන් කරන ලදී!');
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
-    function onClaimCategoryChange() {
-      const cat = document.getElementById('clmCategory').value;
-      const mid = document.getElementById('clmMember').value;
+    // Claims Module
+    function onClaimSelectionChange() {
+      const mid = document.getElementById('claimMemberSelect').value;
+      const evCode = document.getElementById('claimEventSelect').value;
       const m = APP_DATA.members.find(x => x.Member_ID === mid);
-      const detSel = document.getElementById('clmDetail');
-      detSel.innerHTML = (CLAIM_OPTIONS[cat] || []).map(o => `<option value="${o}">${o}</option>`).join('');
-      if (cat === 'Ceremony') document.getElementById('clmAmount').value = 10000;
-      else if (cat === 'Funeral') document.getElementById('clmAmount').value = 20000;
-      else if (cat === 'Critical Disease') document.getElementById('clmAmount').value = 4000;
-      else if (cat === 'Member Death') document.getElementById('clmAmount').value = 20000 + (m ? m.Accumulated_Capital : 0);
+      const ev = APP_DATA.welfareEvents.find(x => x.Event_Code === evCode);
+      if (!m || !ev) return;
+
+      document.getElementById('claimAmount').value = ev.Category_Key === 'Member Death'
+        ? (Number(ev.Default_Amount) + Number(m.Accumulated_Capital))
+        : ev.Default_Amount;
+
+      const banner = document.getElementById('claimQuotaBanner');
+      banner.classList.remove('hidden');
+      banner.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-purple-50 border border-purple-200 text-purple-900';
+      banner.textContent = `${ev.Constitution_Clause} | මෙම සාමාජිකයාගේ භාවිතය — මංගල: ${m.Ceremony_Used}/5 | අවමංගල: ${m.Funeral_Used}/5 | රෝග: ${m.Disease_Used}`;
     }
 
     async function submitClaim() {
+      const evCode = document.getElementById('claimEventSelect').value;
+      const ev = APP_DATA.welfareEvents.find(x => x.Event_Code === evCode);
       const payload = {
-        Member_ID: document.getElementById('clmMember').value,
-        Category: document.getElementById('clmCategory').value,
-        Occasion_Detail: document.getElementById('clmDetail').value,
-        Claim_Date: document.getElementById('clmDate').value,
-        Amount: document.getElementById('clmAmount').value,
-        Account: document.getElementById('clmAccount').value
+        Member_ID: document.getElementById('claimMemberSelect').value,
+        Category: ev ? ev.Category_Key : 'Ceremony',
+        Event_Code: evCode,
+        Occasion_Detail: ev ? (ev.Event_Name_SI || ev.Event_Name_EN) : evCode,
+        Amount: document.getElementById('claimAmount').value,
+        Claim_Date: document.getElementById('claimDate').value,
+        Account: document.getElementById('claimAccount').value
       };
-      const memberObj = APP_DATA.members.find(x => x.Member_ID === payload.Member_ID);
-      const memberName = memberObj ? (memberObj.Sinhala_Name || memberObj.Name) : payload.Member_ID;
-
-      showLoader(true);
+      showLoader(true, 'සුබසාධන දීමනාව සටහන් කරමින්...');
       try {
         const res = await callServer('saveClaim', payload);
-        showLoader(false);
-        toast('Welfare Claim Approved & Paid: ' + res.claimId);
-        if (confirm('සුබසාධක දීමනා ගෙවීමේ WhatsApp පණිවිඩය සාමාජිකයාට යවන්නද?')) {
-          sendWhatsAppMessage({
-            memberId: payload.Member_ID,
-            memberName: memberName,
-            date: payload.Claim_Date,
-            reason: `සුබසාධක දීමනාව - ${payload.Category} (${payload.Occasion_Detail})`,
-            amount: payload.Amount
-          });
-        }
+        toast(`සුබසාධන දීමනාව සාර්ථකව ගෙවන ලදී (${res.claimId})`);
         await loadAdminData();
       } catch (err) {
         showLoader(false);
@@ -1673,126 +1571,33 @@
     }
 
     function renderClaimsTable() {
-      const q = document.getElementById('clmSearch').value.toLowerCase();
-      const rows = APP_DATA.claims.filter(c => !q || c.Member_Name.toLowerCase().includes(q) || c.Occasion_Detail.toLowerCase().includes(q));
-      document.getElementById('claimsTbody').innerHTML = rows.map(c => {
-        const enc = encodeURIComponent(JSON.stringify(c));
-        return `
+      document.getElementById('claimsTableBody').innerHTML = APP_DATA.claims.map(c => `
         <tr>
-          <td>${c.Claim_ID}</td>
-          <td>${c.Claim_Date}</td>
-          <td><b>${c.Member_ID}</b><br/><span style="color:var(--text-secondary)">${c.Member_Name}</span></td>
-          <td><span class="badge badge-blue">${c.Category}</span></td>
-          <td>${c.Occasion_Detail}</td>
-          <td class="num" style="color:#fbbf24;">${fmt(c.Amount)}</td>
-          <td><span class="badge badge-green">${c.Status}</span></td>
-          <td><button class="btn btn-whatsapp btn-sm" title="Send WhatsApp Notice" onclick="sendClaimWhatsAppByEncoded('${enc}')">💬</button></td>
-        </tr>`;
-      }).join('');
+          <td class="p-2.5 font-mono font-semibold">${c.Claim_ID}</td>
+          <td class="p-2.5">${c.Claim_Date || '-'}</td>
+          <td class="p-2.5 font-semibold">${c.Member_Name}</td>
+          <td class="p-2.5">${c.Category}</td>
+          <td class="p-2.5">${c.Occasion_Detail}</td>
+          <td class="p-2.5 text-right font-bold text-purple-800">${fmtNum(c.Amount)}</td>
+        </tr>
+      `).join('');
     }
 
-    // --- MEMBERS ---
-    function renderMembersTable() {
-      const q = document.getElementById('memSearch').value.toLowerCase();
-      const rows = APP_DATA.members.filter(m => !q || m.Name.toLowerCase().includes(q) || m.Member_ID.toLowerCase().includes(q) || (m.Sinhala_Name && m.Sinhala_Name.includes(q)));
-      document.getElementById('membersTbody').innerHTML = rows.map(m => {
-        const enc = encodeURIComponent(JSON.stringify(m));
-        return `
-        <tr>
-          <td><b>${m.Member_ID}</b></td>
-          <td>${m.Name}<br/><span style="font-size:11.5px; color:var(--text-secondary)">${m.Sinhala_Name || ''}</span></td>
-          <td>${m.Joined_Date || '-'}</td>
-          <td>${m.Retirement_Date || '-'}</td>
-          <td>${m.Years_of_Service}</td>
-          <td><span class="badge ${m.Status==='Active'?'badge-green':'badge-amber'}">${m.Status}</span></td>
-          <td class="num" style="color:#34d399;">${fmt(m.Accumulated_Capital)}</td>
-          <td class="num" style="color:${m.Running_Balance<0?'#f87171':'#34d399'};">${fmt(m.Running_Balance)}</td>
-          <td>${m.Ceremony_Used}/5 • ${m.Funeral_Used}/5 • ${m.Disease_Used}</td>
-          <td class="num" style="color:#c4b5fd;">${fmt(m.Est_Retirement_Gratuity)}</td>
-          <td><button class="btn btn-secondary btn-sm" onclick="openMemberModalByEncoded('${enc}')">Edit</button></td>
-        </tr>`;
-      }).join('');
-    }
-
-    function openMemberModalByEncoded(enc) {
-      openMemberModal(JSON.parse(decodeURIComponent(enc)));
-    }
-
-    function openMemberModal(m) {
-      const isEdit = !!m;
-      const savedPhone = isEdit ? getMemberPhone(m.Member_ID) : '';
-      const html = `
-        <h3 style="margin-bottom:14px;">${isEdit ? 'Edit Member: ' + m.Name : 'Add New Society Member'}</h3>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div><label style="color:#334155">Member ID</label><input id="emId" value="${isEdit ? m.Member_ID : ''}" ${isEdit ? 'readonly' : ''} style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">Full Name (English)</label><input id="emName" value="${isEdit ? m.Name : ''}" style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">Sinhala Name</label><input id="emSin" value="${isEdit ? (m.Sinhala_Name||'') : ''}" style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">WhatsApp Phone (94...)</label><input id="emPhone" value="${savedPhone}" placeholder="94712345678" style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">Birth Date</label><input type="date" id="emBirth" value="${isEdit ? (m.Birth_Date||'') : ''}" style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">Joined Date</label><input type="date" id="emJoin" value="${isEdit ? (m.Joined_Date||'') : ''}" style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">Status (Clause 5.2 & 9.6)</label>
-            <select id="emStatus" style="background:#f1f5f9; color:#0f172a;">
-              ${['Active','Retired','Transferred','Resigned','Dismissed','Deceased'].map(s => `<option value="${s}" ${isEdit && m.Status===s ? 'selected':''}>${s}</option>`).join('')}
-            </select>
-          </div>
-          <div><label style="color:#334155">Accumulated Capital (LKR)</label><input type="number" id="emCap" value="${isEdit ? m.Accumulated_Capital : 0}" style="background:#f1f5f9; color:#0f172a;" /></div>
-          <div><label style="color:#334155">Current Running Balance (LKR)</label><input type="number" id="emBal" value="${isEdit ? m.Running_Balance : 0}" style="background:#f1f5f9; color:#0f172a;" /></div>
-        </div>
-        <div style="margin-top:18px; display:flex; justify-content:flex-end; gap:10px;">
-          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-          <button class="btn btn-primary" onclick="saveMemberFromModal()">Save Member</button>
-        </div>
-      `;
-      openModal(html);
-    }
-
-    async function saveMemberFromModal() {
-      const mid = document.getElementById('emId').value.trim();
-      const phoneVal = document.getElementById('emPhone').value.trim();
-      if (mid && phoneVal) saveMemberPhoneLocal(mid, phoneVal);
-
-      const payload = {
-        Member_ID: mid,
-        Name: document.getElementById('emName').value,
-        Sinhala_Name: document.getElementById('emSin').value,
-        Phone: normalizePhone(phoneVal),
-        Birth_Date: document.getElementById('emBirth').value,
-        Joined_Date: document.getElementById('emJoin').value,
-        Status: document.getElementById('emStatus').value,
-        Accumulated_Capital: document.getElementById('emCap').value,
-        Running_Balance: document.getElementById('emBal').value
-      };
-      closeModal();
-      showLoader(true);
-      try {
-        await callServer('saveMember', payload);
-        showLoader(false);
-        toast('Member Record Saved');
-        await loadAdminData();
-      } catch (err) {
-        showLoader(false);
-        toast(err.message);
-      }
-    }
-
-    // --- LEDGER & STATEMENT ---
+    // Ledger Module
     async function submitLedgerEntry() {
       const payload = {
+        Date: document.getElementById('ledDate').value,
         Account: document.getElementById('ledAccount').value,
         Type: document.getElementById('ledType').value,
-        Date: document.getElementById('ledDate').value,
-        Category: document.getElementById('ledCategory').value,
         Amount: document.getElementById('ledAmount').value,
-        Reference: document.getElementById('ledRef').value,
         Description: document.getElementById('ledDesc').value
       };
-      showLoader(true);
+      showLoader(true, 'ගනුදෙනුව සුරකිමින්...');
       try {
-        const res = await callServer('saveLedgerEntry', payload);
-        showLoader(false);
-        toast('Ledger Entry Posted: ' + res.txnId);
+        await callServer('saveLedgerEntry', payload);
         document.getElementById('ledAmount').value = '';
         document.getElementById('ledDesc').value = '';
+        toast('ගනුදෙනුව ලෙජරයට ඇතුළත් කරන ලදී!');
         await loadAdminData();
       } catch (err) {
         showLoader(false);
@@ -1801,194 +1606,498 @@
     }
 
     function renderLedgerTable() {
-      const f = document.getElementById('ledAccFilter').value;
-      const rows = APP_DATA.ledger.filter(r => f === 'ALL' || r.Account === f).slice().reverse();
-      document.getElementById('ledgerTbody').innerHTML = rows.map(r => `
+      const filter = document.getElementById('ledFilterAcc').value;
+      const rows = APP_DATA.ledger.filter(r => filter === 'ALL' || r.Account === filter).slice().reverse().slice(0, 120);
+      document.getElementById('ledgerTableBody').innerHTML = rows.map(r => `
         <tr>
-          <td>${r.Txn_ID}</td>
-          <td>${r.Date}</td>
-          <td>${r.Account}</td>
-          <td>${r.Category}</td>
-          <td>${r.Description}</td>
-          <td class="num" style="color:#34d399;">${r.Credit > 0 ? fmt(r.Credit) : '-'}</td>
-          <td class="num" style="color:#f87171;">${r.Debit > 0 ? fmt(r.Debit) : '-'}</td>
+          <td class="p-2.5">${r.Date}</td>
+          <td class="p-2.5 font-semibold">${r.Account}</td>
+          <td class="p-2.5">${r.Description}</td>
+          <td class="p-2.5 text-right font-bold text-emerald-700">${r.Credit > 0 ? fmtNum(r.Credit) : '-'}</td>
+          <td class="p-2.5 text-right font-bold text-rose-700">${r.Debit > 0 ? fmtNum(r.Debit) : '-'}</td>
         </tr>
       `).join('');
     }
 
-    function renderStatementTable() {
-      const rows = APP_DATA.ledger.slice().reverse();
-      document.getElementById('statementTbody').innerHTML = rows.map(r => `
+    // Members Module
+    function renderMembersTable() {
+      const q = (document.getElementById('memSearchInput').value || '').toLowerCase();
+      const rows = APP_DATA.members.filter(m =>
+        m.Member_ID.toLowerCase().includes(q) ||
+        m.Name.toLowerCase().includes(q) ||
+        (m.Sinhala_Name || '').toLowerCase().includes(q)
+      );
+      document.getElementById('membersTableBody').innerHTML = rows.map(m => `
         <tr>
-          <td>${r.Txn_ID}</td>
-          <td>${r.Date}</td>
-          <td>${r.Account}</td>
-          <td><span class="badge ${r.Credit>0?'badge-green':'badge-red'}">${r.Type}</span></td>
-          <td>${r.Description}</td>
-          <td>${r.Reference}</td>
-          <td class="num" style="color:#34d399;">${r.Credit > 0 ? fmt(r.Credit) : '-'}</td>
-          <td class="num" style="color:#f87171;">${r.Debit > 0 ? fmt(r.Debit) : '-'}</td>
-          <td class="num">${fmt(r.Running_Balance)}</td>
+          <td class="p-2.5 font-mono font-bold">${m.Member_ID}</td>
+          <td class="p-2.5">
+            <p class="font-bold text-slate-900">${m.Sinhala_Name || m.Name}</p>
+            <p class="text-[11px] text-slate-500">${m.Name}</p>
+          </td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${m.Status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">${m.Status}</span></td>
+          <td class="p-2.5 text-right font-bold">${fmtNum(m.Accumulated_Capital)}</td>
+          <td class="p-2.5 text-right font-bold ${m.Running_Balance < 0 ? 'text-rose-600' : 'text-emerald-700'}">${fmtNum(m.Running_Balance)}</td>
+          <td class="p-2.5 text-right text-slate-700">${fmtNum(m.Est_Retirement_Gratuity)}</td>
+          <td class="p-2.5"><button onclick='openMemberModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">Edit</button></td>
         </tr>
       `).join('');
     }
 
-    // --- PRINTABLES (RECEIPTS & BATCH DUE SLIPS) ---
-    function printSingleReceiptByEncoded(enc) {
-      printSingleReceipt(JSON.parse(decodeURIComponent(enc)));
-    }
-
-    function printSingleReceipt(r) {
-      const enc = encodeURIComponent(JSON.stringify(r));
-      const html = `
-        <div style="border:2px solid #0f172a; padding:20px; border-radius:8px; font-family:sans-serif;">
-          <h3 style="text-align:center; margin-bottom:4px;">ර/ ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනයේ ගුරුවරුන්ගේ සුබ සාධක සංගමය</h3>
-          <p style="text-align:center; font-size:12px; color:#475569; margin-bottom:16px;">බුලුගහපිටිය, ඇහැලියගොඩ • නිල මුදල් ලදුපත (Official Receipt)</p>
-          <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:12px;">
-            <div><b>Receipt No:</b> ${r.Receipt_ID}<br/><b>Member:</b> ${r.Member_ID} - ${r.Member_Name}</div>
-            <div><b>Date:</b> ${r.Receipt_Date}<br/><b>For Month:</b> ${r.For_Month}</div>
+    function openMemberModal(m) {
+      const isEdit = !!m;
+      openModal(`
+        <h3 class="text-base font-bold text-slate-900 mb-3">${isEdit ? 'සාමාජික තොරතුරු යාවත්කාලීන කිරීම' : 'නව සාමාජිකයෙකු ඇතුළත් කිරීම'}</h3>
+        <form onsubmit="event.preventDefault(); saveMemberModal();" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">සාමාජික අංකය (Member ID)</label>
+            <input id="mmId" type="text" value="${isEdit ? m.Member_ID : ''}" ${isEdit ? 'readonly' : 'required'} class="w-full px-3 py-2 rounded-xl border border-slate-300 ${isEdit ? 'bg-slate-100' : ''}" />
           </div>
-          <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:14px;">
-            <tr><td style="border:1px solid #cbd5e1; padding:6px;">Previous Balance (පෙර ශේෂය)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Prev_Balance)}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1; padding:6px;">Membership Fee (සාමාජික මුදල)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Membership_Fee)}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1; padding:6px;">Student Welfare (ශිෂ්‍ය සුබසාධන)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Student_Welfare)}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1; padding:6px;">Document Fee (ලේඛන ගාස්තු)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Document_Fee)}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1; padding:6px;">Loan Installment (ණය වාරිකය)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Loan_Installment)}</td></tr>
-            <tr style="background:#f1f5f9; font-weight:bold;"><td style="border:1px solid #cbd5e1; padding:6px;">Total Due (ගෙවිය යුතු මුළු මුදල)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Total_Due)}</td></tr>
-            <tr style="background:#ecfdf5; font-weight:bold;"><td style="border:1px solid #cbd5e1; padding:6px;">Amount Paid (${r.Payment_Method})</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.Amount_Paid)}</td></tr>
-            <tr><td style="border:1px solid #cbd5e1; padding:6px;">Carry Forward Balance (ඉදිරි ශේෂය)</td><td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${fmt(r.New_Balance)}</td></tr>
+          <div>
+            <label class="block font-bold mb-1">තත්ත්වය (Status)</label>
+            <select id="mmStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              ${['Active', 'Retired', 'Transferred', 'Resigned', 'Deceased'].map(st => `<option value="${st}" ${isEdit && m.Status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-bold mb-1">ඉංග්‍රීසි නම (Full Name)</label>
+            <input id="mmName" type="text" value="${isEdit ? m.Name : ''}" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-bold mb-1">සිංහල නම (Sinhala Name)</label>
+            <input id="mmSiName" type="text" value="${isEdit ? (m.Sinhala_Name || '') : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">උපන් දිනය (Birth Date)</label>
+            <input id="mmBirth" type="date" value="${isEdit ? (m.Birth_Date || '') : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">බැඳුනු දිනය (Joined Date)</label>
+            <input id="mmJoined" type="date" value="${isEdit ? (m.Joined_Date || '') : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">සමුච්චිත ප්‍රාග්ධනය (Capital Rs.)</label>
+            <input id="mmCap" type="number" step="0.01" value="${isEdit ? m.Accumulated_Capital : 0}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">වත්මන් ශේෂය (Running Balance Rs.)</label>
+            <input id="mmBal" type="number" step="0.01" value="${isEdit ? m.Running_Balance : 0}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">දුරකථන අංකය (Phone)</label>
+            <input id="mmPhone" type="text" value="${isEdit ? (m.Phone || '') : ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Portal PIN (Blank = default)</label>
+            <input id="mmPin" type="text" placeholder="උදා: 6006" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div class="md:col-span-2 flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 text-white font-bold">Save Member</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function saveMemberModal() {
+      const payload = {
+        Member_ID: document.getElementById('mmId').value,
+        Status: document.getElementById('mmStatus').value,
+        Name: document.getElementById('mmName').value,
+        Sinhala_Name: document.getElementById('mmSiName').value,
+        Birth_Date: document.getElementById('mmBirth').value,
+        Joined_Date: document.getElementById('mmJoined').value,
+        Accumulated_Capital: document.getElementById('mmCap').value,
+        Running_Balance: document.getElementById('mmBal').value,
+        Phone: document.getElementById('mmPhone').value,
+        PIN: document.getElementById('mmPin').value
+      };
+      showLoader(true, 'සාමාජික තොරතුරු සුරකිමින්...');
+      try {
+        await callServer('saveMember', payload);
+        closeModal();
+        toast('සාමාජික තොරතුරු සුරකින ලදී!');
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
+    }
+
+    // =========================================================================
+    // ALL 6 A4 PRINTABLE / DOWNLOADABLE PDF REPORTS GENERATOR
+    // =========================================================================
+    function generateReport(type) {
+      CURRENT_REPORT = type;
+      document.querySelectorAll('.rep-btn').forEach(b => {
+        const active = b.dataset.rep === type;
+        b.className = active
+          ? 'rep-btn p-3 rounded-xl border-2 border-teal-600 bg-teal-50 text-left'
+          : 'rep-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left';
+      });
+
+      const s = APP_DATA.settings;
+      const todayStr = new Date().toLocaleDateString('en-LK', { year: 'numeric', month: 'long', day: 'numeric' });
+      const letterhead = (titleSi, titleEn) => `
+        <div class="border-b-2 border-slate-800 pb-3 mb-4 text-center">
+          <h1 class="text-base md:text-lg font-extrabold text-slate-900">${s.SOCIETY_NAME_SINHALA}</h1>
+          <p class="text-xs font-semibold text-slate-600">${s.SOCIETY_NAME}</p>
+          <div class="mt-2 inline-block px-4 py-1 bg-slate-100 rounded-full border border-slate-300">
+            <span class="text-xs md:text-sm font-bold text-slate-900">${titleSi} — ${titleEn}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">නිකුත් කළ දිනය (Generated Date): ${todayStr}</p>
+        </div>
+      `;
+      const signatures = `
+        <div class="grid grid-cols-3 gap-6 mt-10 pt-6 text-center text-xs">
+          <div>
+            <div class="border-t border-slate-600 pt-1.5 font-bold">${s.TREASURER_NAME || 'භාණ්ඩාගාරික'}</div>
+            <div class="text-slate-500">ගරු භාණ්ඩාගාරික (Hon. Treasurer)</div>
+          </div>
+          <div>
+            <div class="border-t border-slate-600 pt-1.5 font-bold">${s.SECRETARY_NAME || 'ලේකම්'}</div>
+            <div class="text-slate-500">ගරු ලේකම් (Hon. Secretary)</div>
+          </div>
+          <div>
+            <div class="border-t border-slate-600 pt-1.5 font-bold">${s.PRESIDENT_NAME || 'සභාපති'}</div>
+            <div class="text-slate-500">ගරු සභාපති (Hon. President)</div>
+          </div>
+        </div>
+      `;
+
+      let html = '';
+      if (type === 'paysheet') {
+        const active = APP_DATA.members.filter(m => m.Status === 'Active');
+        const memFee = Number(s.MEMBERSHIP_FEE) || 400;
+        const stuFee = Number(s.STUDENT_WELFARE_FEE) || 100;
+        const docFee = Number(s.DOCUMENT_FEE) || 50;
+        let sumDue = 0;
+        const rowsHtml = active.map((m, idx) => {
+          const lnInst = m.Active_Loan ? Number(m.Active_Loan.Monthly_Installment) : 0;
+          const due = Math.round((memFee + stuFee + docFee + lnInst - m.Running_Balance) * 100) / 100;
+          sumDue += due;
+          return `
+            <tr>
+              <td class="p-1.5 text-center">${idx + 1}</td>
+              <td class="p-1.5 font-mono">${m.Member_ID}</td>
+              <td class="p-1.5 font-semibold">${m.Sinhala_Name || m.Name}</td>
+              <td class="p-1.5 text-right">${fmtNum(memFee + stuFee + docFee)}</td>
+              <td class="p-1.5 text-right">${lnInst > 0 ? fmtNum(lnInst) : '-'}</td>
+              <td class="p-1.5 text-right">${m.Running_Balance !== 0 ? fmtNum(m.Running_Balance) : '-'}</td>
+              <td class="p-1.5 text-right font-bold">${fmtNum(due)}</td>
+              <td class="p-1.5 w-24"></td>
+            </tr>
+          `;
+        }).join('');
+        html = letterhead('මාසික අයකිරීම් වාර්තාව', 'Monthly Pay Sheet') + `
+          <table class="w-full text-xs border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="p-1.5">#</th>
+                <th class="p-1.5">ID</th>
+                <th class="p-1.5 text-left">සාමාජිකයාගේ නම</th>
+                <th class="p-1.5 text-right">මාසික ගාස්තු</th>
+                <th class="p-1.5 text-right">ණය වාරිකය</th>
+                <th class="p-1.5 text-right">පෙර ශේෂය</th>
+                <th class="p-1.5 text-right">අයවිය යුතු මුළු මුදල</th>
+                <th class="p-1.5">අත්සන</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="6" class="p-2 text-right">මුළු එකතුව (Grand Total Payable):</td>
+                <td class="p-2 text-right">${fmt(sumDue)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
           </table>
-          <div style="display:flex; justify-content:space-between; margin-top:28px; font-size:12px;">
-            <div>........................................<br/>ගරු භාණ්ඩාගාරික (Treasurer)</div>
-            <div>........................................<br/>සාමාජික අත්සන (Member)</div>
-          </div>
-        </div>
-        <div class="no-print" style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
-          <button class="btn btn-secondary" onclick="closeModal()">Close</button>
-          <button class="btn btn-whatsapp" onclick="sendReceiptWhatsAppByEncoded('${enc}')">💬 Send WhatsApp Receipt</button>
-          <button class="btn btn-primary" onclick="window.print()">🖨️ Print Receipt</button>
-        </div>
-      `;
-      openModal(html);
+        ` + signatures;
+      } else if (type === 'cashbook' || type === 'bank') {
+        const accName = type === 'cashbook' ? 'Cash in Hand' : 'Bank Account';
+        const rows = APP_DATA.ledger.filter(r => r.Account === accName);
+        let run = 0, totCr = 0, totDr = 0;
+        const rowsHtml = rows.map(r => {
+          totCr += r.Credit;
+          totDr += r.Debit;
+          run = Math.round((run + r.Credit - r.Debit) * 100) / 100;
+          return `
+            <tr>
+              <td class="p-1.5">${r.Date}</td>
+              <td class="p-1.5 font-mono">${r.Reference || r.Txn_ID}</td>
+              <td class="p-1.5">${r.Description}</td>
+              <td class="p-1.5 text-right">${r.Credit > 0 ? fmtNum(r.Credit) : '-'}</td>
+              <td class="p-1.5 text-right">${r.Debit > 0 ? fmtNum(r.Debit) : '-'}</td>
+              <td class="p-1.5 text-right font-bold">${fmtNum(run)}</td>
+            </tr>
+          `;
+        }).join('');
+        html = letterhead(
+          type === 'cashbook' ? 'මුදල් පොත (Cashbook)' : 'බැංකු ගිණුම් වාර්තාව (Bank Statement)',
+          accName
+        ) + `
+          <table class="w-full text-xs border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="p-1.5">දිනය</th>
+                <th class="p-1.5">යොමුව</th>
+                <th class="p-1.5 text-left">විස්තරය</th>
+                <th class="p-1.5 text-right">ලැබීම් (Credit)</th>
+                <th class="p-1.5 text-right">ගෙවීම් (Debit)</th>
+                <th class="p-1.5 text-right">ශේෂය (Balance)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="3" class="p-2 text-right">මුළු එකතුව / අවසන් ශේෂය:</td>
+                <td class="p-2 text-right">${fmtNum(totCr)}</td>
+                <td class="p-2 text-right">${fmtNum(totDr)}</td>
+                <td class="p-2 text-right">${fmt(run)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        ` + signatures;
+      } else if (type === 'loans') {
+        let totP = 0, totR = 0;
+        const rowsHtml = APP_DATA.loans.map(l => {
+          totP += l.Principal;
+          totR += l.Remaining_Balance;
+          return `
+            <tr>
+              <td class="p-1.5 font-mono">${l.Loan_ID}</td>
+              <td class="p-1.5">${l.Borrower_Name} (${l.Member_ID})</td>
+              <td class="p-1.5 text-center">${l.Loan_Date}</td>
+              <td class="p-1.5 text-right">${fmtNum(l.Principal)}</td>
+              <td class="p-1.5 text-center">${l.Installments_Paid}/${l.Installments}</td>
+              <td class="p-1.5 text-right font-bold">${fmtNum(l.Remaining_Balance)}</td>
+              <td class="p-1.5 text-center">${l.Status}</td>
+            </tr>
+          `;
+        }).join('');
+        html = letterhead('සුබසාධක ණය වාර්තාව', 'Welfare Loans Portfolio Report') + `
+          <table class="w-full text-xs border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="p-1.5">Loan ID</th>
+                <th class="p-1.5 text-left">ණයකරු</th>
+                <th class="p-1.5">දිනය</th>
+                <th class="p-1.5 text-right">ණය මුදල</th>
+                <th class="p-1.5">වාරික</th>
+                <th class="p-1.5 text-right">ඉතිරි ශේෂය</th>
+                <th class="p-1.5">තත්ත්වය</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="3" class="p-2 text-right">මුළු එකතුව:</td>
+                <td class="p-2 text-right">${fmt(totP)}</td>
+                <td></td>
+                <td class="p-2 text-right">${fmt(totR)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        ` + signatures;
+      } else if (type === 'receipts') {
+        let totPaid = 0;
+        const rowsHtml = APP_DATA.receipts.map(r => {
+          totPaid += r.Amount_Paid;
+          return `
+            <tr>
+              <td class="p-1.5 font-mono">${r.Receipt_ID}</td>
+              <td class="p-1.5">${r.Receipt_Date}</td>
+              <td class="p-1.5">${r.Member_Name} (${r.Member_ID})</td>
+              <td class="p-1.5 text-center">${r.For_Month}</td>
+              <td class="p-1.5 text-right font-bold">${fmtNum(r.Amount_Paid)}</td>
+              <td class="p-1.5 text-center">${r.Payment_Method}</td>
+              <td class="p-1.5 text-center">${r.Status}</td>
+            </tr>
+          `;
+        }).join('');
+        html = letterhead('ලදුපත් ලේඛන වාර්තාව', 'Receipts Register Report') + `
+          <table class="w-full text-xs border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="p-1.5">Receipt ID</th>
+                <th class="p-1.5">දිනය</th>
+                <th class="p-1.5 text-left">සාමාජිකයා</th>
+                <th class="p-1.5">මාසය</th>
+                <th class="p-1.5 text-right">ගෙවූ මුදල</th>
+                <th class="p-1.5">ක්‍රමය</th>
+                <th class="p-1.5">තත්ත්වය</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="4" class="p-2 text-right">මුළු ලැබීම් එකතුව:</td>
+                <td class="p-2 text-right">${fmt(totPaid)}</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        ` + signatures;
+      } else if (type === 'members') {
+        let totCap = 0, totGrat = 0;
+        const rowsHtml = APP_DATA.members.map((m, idx) => {
+          totCap += m.Accumulated_Capital;
+          totGrat += m.Est_Retirement_Gratuity;
+          return `
+            <tr>
+              <td class="p-1.5 text-center">${idx + 1}</td>
+              <td class="p-1.5 font-mono">${m.Member_ID}</td>
+              <td class="p-1.5 font-semibold">${m.Sinhala_Name || m.Name}</td>
+              <td class="p-1.5 text-center">${m.Joined_Date || '-'}</td>
+              <td class="p-1.5 text-center">${m.Status}</td>
+              <td class="p-1.5 text-right font-bold">${fmtNum(m.Accumulated_Capital)}</td>
+              <td class="p-1.5 text-right">${fmtNum(m.Running_Balance)}</td>
+              <td class="p-1.5 text-right font-semibold">${fmtNum(m.Est_Retirement_Gratuity)}</td>
+            </tr>
+          `;
+        }).join('');
+        html = letterhead('සාමාජික නාමලේඛනය සහ විශ්‍රාම පාරිතෝෂික ඇස්තමේන්තුව', 'Members Directory & Gratuity Summary') + `
+          <table class="w-full text-xs border border-slate-400">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="p-1.5">#</th>
+                <th class="p-1.5">ID</th>
+                <th class="p-1.5 text-left">නම</th>
+                <th class="p-1.5">බැඳුනු දිනය</th>
+                <th class="p-1.5">තත්ත්වය</th>
+                <th class="p-1.5 text-right">ප්‍රාග්ධනය</th>
+                <th class="p-1.5 text-right">ශේෂය</th>
+                <th class="p-1.5 text-right">පාරිතෝෂික ඇස්ත.</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold">
+                <td colspan="5" class="p-2 text-right">මුළු එකතුව:</td>
+                <td class="p-2 text-right">${fmt(totCap)}</td>
+                <td></td>
+                <td class="p-2 text-right">${fmt(totGrat)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        ` + signatures;
+      }
+
+      document.getElementById('reportOutputContainer').innerHTML = html;
     }
 
-    function openBatchPaySlips() {
-      const active = APP_DATA.members.filter(m => m.Status === 'Active');
-      const cards = active.map(m => {
-        const ln = m.Active_Loan ? m.Active_Loan.Monthly_Installment : 0;
-        const tot = 550 + ln - m.Running_Balance;
-        return `
-          <div style="border:1px solid #94a3b8; padding:10px; border-radius:6px; font-size:11.5px; page-break-inside:avoid;">
-            <div style="font-weight:bold; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin-bottom:4px;">
-              ශ්‍රී සුමන පිරිවෙන් විද්‍යායතනය - සුබසාධක සංගමය
-            </div>
-            <div><b>EMP No:</b> ${m.Member_ID} | <b>Name:</b> ${m.Name}</div>
-            <div>Prev Bal: ${fmt(m.Running_Balance)} | Fees: Rs. 550.00 | Loan: ${fmt(ln)}</div>
-            <div style="font-weight:bold; margin-top:4px; color:#0f172a;">Total To Pay (25 වැනි දිනට පෙර): ${fmt(tot)}</div>
+    // =========================================================================
+    // RATES, SETTINGS & AUDIT LOG VIEWER
+    // =========================================================================
+    function renderSettingsAndAudit() {
+      const s = APP_DATA.settings;
+      // 1. Charge Rates
+      document.getElementById('chargeRatesGrid').innerHTML = (APP_DATA.chargeRates || []).map(rt => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <p class="font-bold text-slate-900">${rt.Charge_Name_SI || rt.Charge_Name_EN}</p>
+            <p class="text-[11px] text-slate-500">${rt.Charge_Code} • ${rt.Description}</p>
           </div>
-        `;
-      }).join('');
-      const html = `
-        <div class="no-print" style="display:flex; justify-content:space-between; margin-bottom:14px;">
-          <h3>Monthly Member Due Slips (Batch Print)</h3>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-secondary" onclick="closeModal()">Close</button>
-            <button class="btn btn-primary" onclick="window.print()">🖨️ Print All Slips</button>
+          <div class="flex items-center gap-2">
+            <input id="rateInput_${rt.Charge_Code}" type="number" step="0.01" value="${rt.Amount}" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-right bg-white" />
+            <button onclick="saveSingleChargeRate('${rt.Charge_Code}')" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold">Save</button>
           </div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">${cards}</div>
-      `;
-      openModal(html);
+      `).join('');
+
+      // 2. Welfare Event Types
+      document.getElementById('eventRatesBody').innerHTML = (APP_DATA.welfareEvents || []).map(ev => `
+        <tr>
+          <td class="p-2 font-mono font-semibold">${ev.Event_Code}</td>
+          <td class="p-2">${ev.Event_Name_SI || ev.Event_Name_EN}</td>
+          <td class="p-2 text-slate-500">${ev.Max_Limit >= 99 ? 'No Cap' : ev.Max_Limit + ' Max'}</td>
+          <td class="p-2"><input id="evAmt_${ev.Event_Code}" type="number" value="${ev.Default_Amount}" class="w-24 px-2 py-1 rounded border border-slate-300 text-right font-bold" /></td>
+          <td class="p-2"><button onclick="saveSingleEventRate('${ev.Event_Code}')" class="px-2.5 py-1 rounded bg-slate-800 text-white text-[11px] font-bold">Save</button></td>
+        </tr>
+      `).join('');
+
+      // 3. Settings Inputs
+      document.getElementById('setBankName').value = s.BANK_NAME || '';
+      document.getElementById('setBankAccNo').value = s.BANK_ACCOUNT_NO || '';
+      document.getElementById('setBankAccName').value = s.BANK_ACCOUNT_NAME || '';
+      document.getElementById('setDriveFolder').value = s.DRIVE_SLIPS_FOLDER || 'WSMS_Payment_Slips';
+      document.getElementById('setPresident').value = s.PRESIDENT_NAME || '';
+      document.getElementById('setSecretary').value = s.SECRETARY_NAME || '';
+      document.getElementById('setTreasurer').value = s.TREASURER_NAME || '';
+      document.getElementById('setAdminPin').value = s.ADMIN_PIN || '246060';
+
+      // 4. Audit Log
+      document.getElementById('auditLogBody').innerHTML = (APP_DATA.auditLogs || []).map(a => `
+        <tr>
+          <td class="p-2 font-mono text-[11px]">${a.Timestamp}</td>
+          <td class="p-2 font-semibold">${a.Actor_Role} (${a.Actor_ID})</td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] font-bold">${a.Action_Type}</span></td>
+          <td class="p-2 text-slate-700">${a.Details}</td>
+        </tr>
+      `).join('');
     }
 
-    function printStatement() {
-      window.print();
+    async function saveSingleChargeRate(code) {
+      const val = document.getElementById('rateInput_' + code).value;
+      showLoader(true, 'ගාස්තු අනුපාතය යාවත්කාලීන කරමින්...');
+      try {
+        await callServer('updateChargeRate', code, val);
+        toast(`${code} අනුපාතය යාවත්කාලීන කරන ලදී!`);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
+    }
+
+    async function saveSingleEventRate(evCode) {
+      const val = document.getElementById('evAmt_' + evCode).value;
+      showLoader(true, 'දීමනා මුදල යාවත්කාලීන කරමින්...');
+      try {
+        await callServer('updateWelfareEvent', evCode, val);
+        toast(`${evCode} දීමනා මුදල යාවත්කාලීන කරන ලදී!`);
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
+    }
+
+    async function saveSocietySettings() {
+      const updates = {
+        BANK_NAME: document.getElementById('setBankName').value,
+        BANK_ACCOUNT_NO: document.getElementById('setBankAccNo').value,
+        BANK_ACCOUNT_NAME: document.getElementById('setBankAccName').value,
+        DRIVE_SLIPS_FOLDER: document.getElementById('setDriveFolder').value,
+        PRESIDENT_NAME: document.getElementById('setPresident').value,
+        SECRETARY_NAME: document.getElementById('setSecretary').value,
+        TREASURER_NAME: document.getElementById('setTreasurer').value,
+        ADMIN_PIN: document.getElementById('setAdminPin').value
+      };
+      showLoader(true, 'සැකසුම් සුරකිමින්...');
+      try {
+        await callServer('updateSettingsBatch', updates);
+        toast('සංගමයේ සැකසුම් සාර්ථකව සුරකින ලදී!');
+        await loadAdminData();
+      } catch (err) {
+        showLoader(false);
+        toast(err.message);
+      }
     }
 
     function openModal(html) {
-      document.getElementById('printArea').innerHTML = html;
-      document.getElementById('modalBackdrop').classList.remove('hidden');
+      document.getElementById('genericModalBody').innerHTML = html;
+      document.getElementById('genericModal').classList.remove('hidden');
     }
+
     function closeModal() {
-      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.getElementById('genericModal').classList.add('hidden');
     }
 
-    // --- MEMBER SELF-SERVICE PORTAL ---
-    function renderMemberPortal() {
-      const m = MP_DATA.member;
-      document.getElementById('mpName').textContent = `${m.Name} ${m.Sinhala_Name ? '('+m.Sinhala_Name+')' : ''}`;
-      document.getElementById('mpSub').textContent = `Member ID: ${m.Member_ID} • Joined: ${m.Joined_Date || '-'} (${m.Years_of_Service} yrs) • Status: ${m.Status}`;
-      document.getElementById('mpCapital').textContent = fmt(m.Accumulated_Capital);
-      document.getElementById('mpGratuity').textContent = fmt(m.Est_Retirement_Gratuity);
-      document.getElementById('mpBalance').textContent = fmt(m.Running_Balance);
-      document.getElementById('mpLoanBal').textContent = m.Active_Loan ? fmt(m.Active_Loan.Remaining_Balance) : 'Rs. 0.00';
-
-      const lnInst = m.Active_Loan ? m.Active_Loan.Monthly_Installment : 0;
-      const suggested = Math.max(0, 550 + lnInst - m.Running_Balance);
-      document.getElementById('mpSlipMonth').value = new Date().toISOString().slice(0, 7);
-      document.getElementById('mpSlipAmount').value = suggested.toFixed(2);
-
-      document.getElementById('mpLimitsArea').innerHTML = `
-        <div>• <b>මංගල අවස්ථා (Ceremony - Rs. 10,000):</b> ${m.Ceremony_Used} / 5 ලබාගෙන ඇත</div>
-        <div>• <b>අවමංගල අවස්ථා (Funeral - Rs. 20,000):</b> ${m.Funeral_Used} / 5 ලබාගෙන ඇත</div>
-        <div>• <b>අසාධ්‍ය රෝග (Critical Disease - Rs. 4,000):</b> ${m.Disease_Used} වාරයක් ලබාගෙන ඇත</div>
-        <div>• <b>ණය සුදුසුකම (Loan Eligibility):</b> ${m.Active_Loan ? 'දැනට පවතින ණය වාරිකය ' + fmt(lnInst) : (m.Accumulated_Capital > 6000 ? 'Rs. 20,000 දක්වා සුදුසුකම් ඇත' : 'Rs. 2,500 දක්වා සුදුසුකම් ඇත')}</div>
-      `;
-
-      document.getElementById('mpReceiptsTbody').innerHTML = MP_DATA.receipts.map(r => `
-        <tr>
-          <td>${r.Receipt_ID}</td><td>${r.Receipt_Date}</td><td>${r.For_Month}</td>
-          <td class="num">${fmt(r.Total_Due)}</td><td class="num">${fmt(r.Amount_Paid)}</td>
-          <td class="num">${fmt(r.New_Balance)}</td>
-          <td><span class="badge ${r.Status==='Verified'?'badge-green':'badge-amber'}">${r.Status}</span></td>
-        </tr>
-      `).join('');
-    }
-
-    function submitMemberOnlineSlip() {
-      const m = MP_DATA.member;
-      const lnInst = m.Active_Loan ? m.Active_Loan.Monthly_Installment : 0;
-      const fileInput = document.getElementById('mpSlipFile');
-      const payload = {
-        Member_ID: m.Member_ID,
-        Receipt_Date: new Date().toISOString().slice(0, 10),
-        For_Month: document.getElementById('mpSlipMonth').value,
-        Prev_Balance: m.Running_Balance,
-        Membership_Fee: 400,
-        Student_Welfare: 100,
-        Document_Fee: 50,
-        Loan_Installment: lnInst,
-        Other_Fee: 0,
-        Amount_Paid: document.getElementById('mpSlipAmount').value,
-        Payment_Method: 'Online Transfer',
-        Reference_No: document.getElementById('mpSlipRef').value,
-        Status: 'Pending'
-      };
-      if (!payload.Reference_No) return toast('Please enter Bank Reference Number');
-      const send = async () => {
-        showLoader(true);
-        try {
-          const res = await callServer('saveReceipt', payload);
-          showLoader(false);
-          toast('Slip Submitted! Awaiting Treasurer Verification (' + res.receiptId + ')');
-          await loginMember();
-        } catch (err) {
-          showLoader(false);
-          toast(err.message);
-        }
-      };
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = e => {
-          payload.Slip_Base64 = e.target.result;
-          payload.Slip_FileName = fileInput.files[0].name;
-          send();
-        };
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        send();
-      }
-    }
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      updateApiStatusUI();
+    });
   </script>
 </body>
 </html>
